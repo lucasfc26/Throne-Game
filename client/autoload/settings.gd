@@ -19,6 +19,8 @@ func _enter_tree() -> void:
 	var server := arg("server")
 	if server != "":
 		_values["server_url"] = server
+	elif OS.get_environment("MASEL_LAUNCH_TOKEN") != "":
+		_values["server_url"] = "https://games.maselcorp.com.br/throne"
 
 func arg(name: String) -> String:
 	for a in OS.get_cmdline_user_args() + OS.get_cmdline_args():

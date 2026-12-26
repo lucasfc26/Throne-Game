@@ -44,6 +44,31 @@ export class AuthService {
     this.audit.record('auth.guest', true, { userId: user.id, ip });
     return this.session(user);
   }
+  /** Conta da plataforma. O id é o mesmo da MaselCorp, para a pessoa voltar ao mesmo reino. */
+  async masel(launchToken: string, ip: string): Promise<Session> {
+    const api = process.env.MASEL_API_URL, clientId = process.env.MASEL_CLIENT_ID, secret = process.env.MASEL_CLIENT_SECRET;
+    if (!api || !clientId || !secret) throw new AppError('UNAUTHENTICATED', 'Login da plataforma indisponível.');
+    if (launchToken.length < 20 || launchToken.length > 4000) throw new AppError('UNAUTHENTICATED', 'Abra o jogo pela MaselCorp Games.');
+    const response = await fetch(`${api.replace(/\/$/, '')}/integration/auth/validate`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-masel-client-id': clientId, 'x-masel-client-secret': secret },
+      body: JSON.stringify({ token: launchToken }),
+    });
+    if (!response.ok) throw new AppError('UNAUTHENTICATED', 'Abra o jogo pela MaselCorp Games.');
+    const player = await response.json() as { userId?: string; username?: string; displayName?: string };
+    if (!player.userId || !player.username) throw new AppError('UNAUTHENTICATED', 'Abra o jogo pela MaselCorp Games.');
+    const name = throneName(player.displayName ?? '', player.username);
+    const existing = await this.db.findUser(player.userId);
+    if (existing) {
+      if (existing.name !== name) await this.db.updateUserName(existing.id, name);
+      this.audit.record('auth.masel', true, { userId: existing.id, ip });
+      return this.session({ ...existing, name });
+    }
+    const user: UserRecord = { id: player.userId, name, nameKey: null, passwordHash: null, guest: false };
+    await this.db.createUser(user);
+    this.audit.record('auth.masel', true, { userId: user.id, ip });
+    return this.session(user);
+  }
   async verify(token: string): Promise<UserInfo> {
     const expired = new AppError('UNAUTHENTICATED', 'Sessão expirada. Entre novamente.');
     let subject: string | undefined;
@@ -58,3 +83,10 @@ export class AuthService {
   }
 }
 const info = (u: UserRecord): UserInfo => ({ id: u.id, name: u.name, guest: u.guest });
+const throneName = (displayName: string, username: string) => {
+  const clean = (value: string) => value.normalize('NFKC').replace(/[^\p{L}\p{N} _.-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 20).trim();
+  const chosen = clean(displayName);
+  if (chosen.length >= 3) return chosen;
+  const fallback = clean(username);
+  return fallback.length >= 3 ? fallback : 'Jogador';
+};

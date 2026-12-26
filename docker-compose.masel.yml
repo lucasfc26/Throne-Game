@@ -1,0 +1,12 @@
+# Produção ao lado da loja. O Nginx do host encaminha /throne/ para 127.0.0.1:8094.
+services:
+  server:
+    environment:
+      MASEL_API_URL: ${MASEL_API_URL:?defina MASEL_API_URL}
+      MASEL_CLIENT_ID: ${MASEL_CLIENT_ID:?defina MASEL_CLIENT_ID}
+      MASEL_CLIENT_SECRET: ${MASEL_CLIENT_SECRET:?defina MASEL_CLIENT_SECRET}
+    ports:
+      - "127.0.0.1:8094:8787"
+
+  nginx:
+    profiles: ["standalone"]

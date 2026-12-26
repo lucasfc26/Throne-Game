@@ -17,12 +17,14 @@ export class AuthController {
 
   @Post('register') @HttpCode(201)
   async register(@Body() body: unknown, @Ip() ip: string) {
+    this.localOnly();
     await this.limit(ip);
     const { name, password } = parse(RegisterSchema, body);
     return this.auth.register(name, password, ip);
   }
   @Post('login') @HttpCode(200)
   async login(@Body() body: unknown, @Ip() ip: string) {
+    this.localOnly();
     await this.limit(ip);
     const { name, password } = parse(RegisterSchema, body);
     // por origem e conta: freia adivinhacao sem deixar terceiros bloquearem a conta de alguem
@@ -34,7 +36,22 @@ export class AuthController {
     }
   }
   @Post('guest') @HttpCode(201)
-  async guest(@Body() body: unknown, @Ip() ip: string) { await this.limit(ip); return this.auth.guest(parse(GuestSchema, body).name, ip); }
+  async guest(@Body() body: unknown, @Ip() ip: string) {
+    this.localOnly();
+    await this.limit(ip);
+    return this.auth.guest(parse(GuestSchema, body).name, ip);
+  }
+  @Post('masel') @HttpCode(200)
+  async masel(@Body() body: unknown, @Ip() ip: string) {
+    await this.limit(ip);
+    const token = (body as { token?: unknown } | null)?.token;
+    if (typeof token !== 'string') throw new AppError('UNAUTHENTICATED', 'Abra o jogo pela MaselCorp Games.');
+    return this.auth.masel(token, ip);
+  }
+
+  private localOnly() {
+    if (process.env.MASEL_CLIENT_ID) throw new AppError('FORBIDDEN', 'Entre pela MaselCorp Games.');
+  }
 
   private async limit(ip: string) {
     if ((await this.kv.hit(`auth:${ip}`, 60_000)) > this.config.RATE_AUTH_PER_MIN) throw new AppError('RATE_LIMIT', 'Muitas tentativas. Aguarde um minuto.');

@@ -33,6 +33,7 @@ export class PrismaPersistence implements PersistenceService {
   }
   findUserByKey(nameKey: string) { return this.db.user.findUnique({ where: { nameKey }, omit: { createdAt: true } }); }
   findUser(id: string) { return this.db.user.findUnique({ where: { id }, omit: { createdAt: true } }); }
+  async updateUserName(id: string, name: string) { await this.db.user.update({ where: { id }, data: { name } }); }
 
   async listPresets(userId: string) {
     const rows = await this.db.preset.findMany({ where: { userId }, orderBy: { name: 'asc' } });

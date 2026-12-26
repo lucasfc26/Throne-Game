@@ -30,6 +30,10 @@ export class MemoryPersistence implements PersistenceService {
   }
   async findUserByKey(key: string) { return this.users.get(this.byKey.get(key) ?? '') ?? null; }
   async findUser(id: string) { return this.users.get(id) ?? null; }
+  async updateUserName(id: string, name: string) {
+    const user = this.users.get(id);
+    if (user) user.name = name;
+  }
 
   async listPresets(userId: string) { return this.presets.get(userId) ?? []; }
   async savePreset(userId: string, id: string, name: string, config: PresetRecord['config']) {

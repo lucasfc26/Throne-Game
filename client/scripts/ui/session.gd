@@ -20,6 +20,19 @@ static func enter(action: String, name: String, password := "") -> Dictionary:
 	Settings.set_value("session_token", str(res.data.get("token", "")))
 	return await resume()
 
+static func enter_masel() -> Dictionary:
+	var launch := OS.get_environment("MASEL_LAUNCH_TOKEN").strip_edges()
+	if launch == "":
+		return Net.fail("UNAUTHENTICATED", "Abra o jogo pela MaselCorp Games.")
+	var res: Dictionary = await Net.http_auth("masel", {"token": launch})
+	if not res.ok:
+		return res
+	var user: Variant = res.data.get("user", {})
+	if user is Dictionary:
+		Settings.set_value("player_name", str(user.get("name", "")))
+	Settings.set_value("session_token", str(res.data.get("token", "")))
+	return await resume()
+
 static func resume() -> Dictionary:
 	var token := str(Settings.get_value("session_token"))
 	if token == "":

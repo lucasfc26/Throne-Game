@@ -57,6 +57,7 @@ export interface PersistenceService {
   createUser(user: UserRecord): Promise<boolean>;
   findUserByKey(nameKey: string): Promise<UserRecord | null>;
   findUser(id: string): Promise<UserRecord | null>;
+  updateUserName(id: string, name: string): Promise<void>;
 
   listPresets(userId: string): Promise<PresetRecord[]>;
   /** mesmo nome substitui */

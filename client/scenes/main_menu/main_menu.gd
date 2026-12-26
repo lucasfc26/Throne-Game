@@ -56,6 +56,8 @@ func _ready() -> void:
 	_entrance()
 	if Net.is_ready:
 		_on_session()
+	elif OS.get_environment("MASEL_LAUNCH_TOKEN") != "":
+		_enter_masel()
 	elif Session.auto_resume and str(Settings.get_value("session_token")) != "":
 		_resume()
 
@@ -126,6 +128,15 @@ func _draw_profile(connecting := false) -> void:
 		row.add_child(UI.button("Entrar", func() -> void: _login(Callable())))
 	_profile.reset_size()
 
+func _enter_masel() -> void:
+	_draw_profile(true)
+	var res: Dictionary = await Session.enter_masel()
+	if not is_inside_tree():
+		return
+	_draw_profile()
+	if not res.ok:
+		UI.toast(res.message, "bad")
+
 func _resume() -> void:
 	_draw_profile(true)
 	var res: Dictionary = await Session.resume()
@@ -160,6 +171,19 @@ func _with_session(action: Callable) -> void:
 		return
 	if Net.is_ready:
 		action.call()
+		return
+	if OS.get_environment("MASEL_LAUNCH_TOKEN") != "":
+		_busy = true
+		_draw_profile(true)
+		var platform: Dictionary = await Session.enter_masel()
+		_busy = false
+		if not is_inside_tree():
+			return
+		_draw_profile()
+		if platform.ok:
+			action.call()
+			return
+		UI.toast(platform.message, "bad")
 		return
 	if str(Settings.get_value("session_token")) != "":
 		_busy = true
