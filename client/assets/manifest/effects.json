@@ -1,0 +1,242 @@
+{
+ "fire": {
+  "file": "res://assets/sprites/effects/fire.png",
+  "w": 24,
+  "h": 32,
+  "frames": 8,
+  "fps": 11,
+  "loop": true,
+  "pivot": [
+   12,
+   29
+  ]
+ },
+ "smoke": {
+  "file": "res://assets/sprites/effects/smoke.png",
+  "w": 32,
+  "h": 40,
+  "frames": 10,
+  "fps": 9,
+  "loop": true,
+  "pivot": [
+   16,
+   36
+  ]
+ },
+ "explosion": {
+  "file": "res://assets/sprites/effects/explosion.png",
+  "w": 64,
+  "h": 64,
+  "frames": 10,
+  "fps": 16,
+  "loop": false,
+  "pivot": [
+   32,
+   40
+  ]
+ },
+ "spark": {
+  "file": "res://assets/sprites/effects/spark.png",
+  "w": 20,
+  "h": 20,
+  "frames": 5,
+  "fps": 18,
+  "loop": false,
+  "pivot": [
+   10,
+   10
+  ]
+ },
+ "dust": {
+  "file": "res://assets/sprites/effects/dust.png",
+  "w": 32,
+  "h": 18,
+  "frames": 6,
+  "fps": 12,
+  "loop": false,
+  "pivot": [
+   16,
+   16
+  ]
+ },
+ "magic": {
+  "file": "res://assets/sprites/effects/magic.png",
+  "w": 32,
+  "h": 32,
+  "frames": 8,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   16,
+   20
+  ]
+ },
+ "impact": {
+  "file": "res://assets/sprites/effects/impact.png",
+  "w": 28,
+  "h": 28,
+  "frames": 5,
+  "fps": 18,
+  "loop": false,
+  "pivot": [
+   14,
+   14
+  ]
+ },
+ "blood": {
+  "file": "res://assets/sprites/effects/blood.png",
+  "w": 24,
+  "h": 24,
+  "frames": 6,
+  "fps": 14,
+  "loop": false,
+  "pivot": [
+   12,
+   12
+  ]
+ },
+ "arrow": {
+  "file": "res://assets/sprites/effects/arrow.png",
+  "w": 18,
+  "h": 7,
+  "frames": 1,
+  "fps": 1,
+  "loop": false,
+  "pivot": [
+   16,
+   3
+  ]
+ },
+ "bolt": {
+  "file": "res://assets/sprites/effects/bolt.png",
+  "w": 13,
+  "h": 7,
+  "frames": 1,
+  "fps": 1,
+  "loop": false,
+  "pivot": [
+   11,
+   3
+  ]
+ },
+ "stone_shot": {
+  "file": "res://assets/sprites/effects/stone_shot.png",
+  "w": 14,
+  "h": 14,
+  "frames": 4,
+  "fps": 12,
+  "loop": true,
+  "pivot": [
+   7,
+   7
+  ]
+ },
+ "fireball": {
+  "file": "res://assets/sprites/effects/fireball.png",
+  "w": 32,
+  "h": 18,
+  "frames": 6,
+  "fps": 14,
+  "loop": true,
+  "pivot": [
+   24,
+   9
+  ]
+ },
+ "debris": {
+  "file": "res://assets/sprites/effects/debris.png",
+  "w": 40,
+  "h": 36,
+  "frames": 8,
+  "fps": 14,
+  "loop": false,
+  "pivot": [
+   20,
+   32
+  ]
+ },
+ "slash": {
+  "file": "res://assets/sprites/effects/slash.png",
+  "w": 40,
+  "h": 40,
+  "frames": 5,
+  "fps": 18,
+  "loop": false,
+  "pivot": [
+   18,
+   22
+  ]
+ },
+ "heal": {
+  "file": "res://assets/sprites/effects/heal.png",
+  "w": 32,
+  "h": 36,
+  "frames": 8,
+  "fps": 11,
+  "loop": true,
+  "pivot": [
+   16,
+   33
+  ]
+ },
+ "rain_drop": {
+  "file": "res://assets/sprites/effects/rain_drop.png",
+  "w": 4,
+  "h": 10,
+  "frames": 1,
+  "fps": 1,
+  "loop": true,
+  "pivot": [
+   1,
+   9
+  ]
+ },
+ "rain_splash": {
+  "file": "res://assets/sprites/effects/rain_splash.png",
+  "w": 11,
+  "h": 7,
+  "frames": 4,
+  "fps": 14,
+  "loop": false,
+  "pivot": [
+   5,
+   5
+  ]
+ },
+ "snow_flake": {
+  "file": "res://assets/sprites/effects/snow_flake.png",
+  "w": 7,
+  "h": 7,
+  "frames": 4,
+  "fps": 5,
+  "loop": true,
+  "pivot": [
+   3,
+   3
+  ]
+ },
+ "flag": {
+  "file": "res://assets/sprites/effects/flag.png",
+  "w": 32,
+  "h": 40,
+  "frames": 4,
+  "fps": 7,
+  "loop": true,
+  "pivot": [
+   5,
+   38
+  ]
+ },
+ "rubble": {
+  "file": "res://assets/sprites/effects/rubble.png",
+  "w": 40,
+  "h": 24,
+  "frames": 1,
+  "fps": 1,
+  "loop": false,
+  "pivot": [
+   20,
+   21
+  ]
+ }
+}

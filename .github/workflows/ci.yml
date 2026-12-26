@@ -1,0 +1,43 @@
+name: CI
+on:
+  push: { branches: [main, master] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: throne, POSTGRES_PASSWORD: throne, POSTGRES_DB: throne }
+        ports: ["55433:5432"]
+        options: --health-cmd "pg_isready -U throne" --health-interval 3s --health-timeout 3s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["56380:6379"]
+        options: --health-cmd "redis-cli ping" --health-interval 3s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://throne:throne@127.0.0.1:55433/throne
+      THRONE_TEST_REQUIRE_DB: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck -w server
+      - run: npm run test -w engine
+      - run: npm run test -w server
+      - name: Migrações correspondem ao esquema
+        working-directory: server
+        run: |
+          npx prisma migrate deploy
+          npx prisma migrate diff --from-url "$DATABASE_URL" --to-schema-datamodel prisma/schema.prisma --exit-code
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f infrastructure/docker/server.Dockerfile -t throne-server .

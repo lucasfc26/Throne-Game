@@ -1,0 +1,251 @@
+// Estado autoritativo = retrato JSON da rodada + diario de acoes (order_logs). As demais tabelas existem para consulta.
+// Colunas @db.Json (e nao jsonb) preservam a ordem das chaves, para que o motor veja exatamente o que gravou.
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum GameStatus {
+  active
+  finished
+}
+
+model User {
+  id           String       @id
+  name         String
+  /// nome normalizado, unico entre contas registradas; null para visitantes
+  nameKey      String?      @unique
+  passwordHash String?
+  guest        Boolean      @default(false)
+  createdAt    DateTime     @default(now())
+  presets      Preset[]
+  players      GamePlayer[]
+
+  @@map("users")
+}
+
+model Preset {
+  id        String   @id
+  userId    String
+  name      String
+  config    Json
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, name])
+  @@map("presets")
+}
+
+model Game {
+  id            String     @id
+  name          String
+  status        GameStatus @default(active)
+  config        Json
+  round         Int        @default(1)
+  /// prazo da fase corrente; null = sem limite ou relogio parado
+  phaseDeadline DateTime?
+  outcome       Json?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+  finishedAt    DateTime?
+
+  players       GamePlayer[]
+  snapshots     GameSnapshot[]
+  kingdoms      KingdomSnapshot[]
+  ownership     TerritoryOwnership[]
+  battles       Battle[]
+  reports       RoundReport[]
+  playerReports PlayerReport[]
+  orders        OrderLog[]
+  treaties      TreatyLog[]
+  chat          ChatMessage[]
+
+  @@index([status])
+  @@map("games")
+}
+
+model GamePlayer {
+  gameId       String
+  kingdomId    String
+  userId       String?
+  name         String
+  kingdomName  String
+  color        String
+  left         Boolean @default(false)
+  abandoned    Boolean @default(false)
+  missedRounds Int     @default(0)
+  /// ordem de entrada
+  position     Int
+  game         Game    @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  user         User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@id([gameId, kingdomId])
+  @@index([userId])
+  @@map("game_players")
+}
+
+/// Estado completo no inicio de cada rodada (os 5 mais recentes).
+model GameSnapshot {
+  gameId    String
+  round     Int
+  /// ultima acao do diario ja incluida no retrato
+  seq       Int
+  state     Json     @db.Json
+  createdAt DateTime @default(now())
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, round])
+  @@map("game_snapshots")
+}
+
+model KingdomSnapshot {
+  gameId      String
+  round       Int
+  kingdomId   String
+  name        String
+  alive       Boolean
+  gold        Float
+  population  Float
+  morale      Float
+  army        Float
+  territories Int
+  prestige    Float
+  score       Float
+  game        Game    @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, round, kingdomId])
+  @@map("kingdom_snapshots")
+}
+
+/// Uma linha quando o dono muda (rodada 0 = inicio da partida).
+model TerritoryOwnership {
+  gameId      String
+  territoryId Int
+  round       Int
+  ownerId     String?
+  game        Game    @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, territoryId, round])
+  @@map("territory_ownership")
+}
+
+model Battle {
+  gameId      String
+  id          String
+  round       Int
+  kind        String
+  territoryId Int
+  attackerId  String?
+  defenderId  String?
+  winner      String
+  captured    Boolean
+  /// reinos autorizados a assistir
+  viewers     String[]
+  record      Json     @db.Json
+  game        Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, id])
+  @@index([gameId, round])
+  @@map("battles")
+}
+
+/// Relatorio completo do motor; nunca e enviado a clientes.
+model RoundReport {
+  gameId    String
+  round     Int
+  report    Json     @db.Json
+  createdAt DateTime @default(now())
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, round])
+  @@map("round_reports")
+}
+
+/// O que cada reino pode ver do relatorio da rodada.
+model PlayerReport {
+  gameId    String
+  round     Int
+  kingdomId String
+  report    Json   @db.Json
+  battles   Json   @db.Json
+  game      Game   @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, round, kingdomId])
+  @@map("player_reports")
+}
+
+/// Diario de acoes aceitas; reaplicado sobre o retrato da rodada depois de uma queda.
+model OrderLog {
+  gameId        String
+  seq           Int
+  round         Int
+  kind          String
+  kingdomId     String?
+  clientOrderId String?
+  action        Json     @db.Json
+  createdAt     DateTime @default(now())
+  game          Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@id([gameId, seq])
+  @@index([gameId, round])
+  @@map("order_logs")
+}
+
+model TreatyLog {
+  id        Int      @id @default(autoincrement())
+  gameId    String
+  round     Int
+  kind      String
+  type      String
+  a         String
+  b         String
+  detail    Json
+  createdAt DateTime @default(now())
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@index([gameId, round])
+  @@map("treaty_logs")
+}
+
+model ChatMessage {
+  seq        Int      @id @default(autoincrement())
+  id         String   @unique
+  gameId     String
+  channel    String
+  fromId     String?
+  fromName   String
+  color      String?
+  toId       String?
+  text       String
+  /// false = so quem esta em recipients
+  public     Boolean
+  recipients String[]
+  at         DateTime
+  game       Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@index([gameId, seq])
+  @@map("chat_messages")
+}
+
+model AuditLog {
+  id     Int      @id @default(autoincrement())
+  at     DateTime
+  kind   String
+  ok     Boolean
+  userId String?
+  gameId String?
+  round  Int?
+  code   String?
+  ip     String?
+  detail Json?
+
+  @@index([at])
+  @@index([userId])
+  @@index([gameId])
+  @@map("audit_logs")
+}

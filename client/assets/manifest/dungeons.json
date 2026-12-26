@@ -1,0 +1,106 @@
+{
+ "forgotten_crypt": {
+  "file": "res://assets/sprites/dungeons/forgotten_crypt.png",
+  "x": 0,
+  "y": 0,
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "frames": 4,
+  "fps": 6
+ },
+ "abandoned_mine": {
+  "file": "res://assets/sprites/dungeons/abandoned_mine.png",
+  "x": 0,
+  "y": 0,
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "frames": 4,
+  "fps": 6
+ },
+ "cursed_fortress": {
+  "file": "res://assets/sprites/dungeons/cursed_fortress.png",
+  "x": 0,
+  "y": 0,
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "frames": 4,
+  "fps": 6
+ },
+ "dragon_cave": {
+  "file": "res://assets/sprites/dungeons/dragon_cave.png",
+  "x": 0,
+  "y": 0,
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "frames": 4,
+  "fps": 6
+ },
+ "ancient_temple_ruins": {
+  "file": "res://assets/sprites/dungeons/ancient_temple_ruins.png",
+  "x": 0,
+  "y": 0,
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "frames": 4,
+  "fps": 6
+ },
+ "elven_ruins": {
+  "file": "res://assets/sprites/dungeons/elven_ruins.png",
+  "x": 0,
+  "y": 0,
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "frames": 4,
+  "fps": 6
+ },
+ "catacombs": {
+  "file": "res://assets/sprites/dungeons/catacombs.png",
+  "x": 0,
+  "y": 0,
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "frames": 4,
+  "fps": 6
+ },
+ "cleared": {
+  "file": "res://assets/sprites/dungeons/cleared.png",
+  "x": 0,
+  "y": 0,
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "frames": 4,
+  "fps": 6
+ }
+}

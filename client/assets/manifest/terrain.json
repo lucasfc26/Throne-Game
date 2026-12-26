@@ -1,0 +1,79 @@
+{
+ "terrain": {
+  "file": "res://assets/tilesets/terrain.png",
+  "w": 16,
+  "h": 16,
+  "cols": 8,
+  "rows": 7
+ },
+ "edges": {
+  "file": "res://assets/tilesets/edges.png",
+  "w": 16,
+  "h": 16,
+  "cols": 20,
+  "rows": 7
+ },
+ "edges_b": {
+  "file": "res://assets/tilesets/edges_b.png",
+  "w": 16,
+  "h": 16,
+  "cols": 20,
+  "rows": 7
+ },
+ "shore": {
+  "file": "res://assets/tilesets/shore.png",
+  "w": 16,
+  "h": 16,
+  "cols": 20,
+  "rows": 1
+ },
+ "deep_edge": {
+  "file": "res://assets/tilesets/deep_edge.png",
+  "w": 16,
+  "h": 16,
+  "cols": 20,
+  "rows": 1
+ },
+ "river": {
+  "file": "res://assets/tilesets/river.png",
+  "w": 16,
+  "h": 16,
+  "cols": 16,
+  "rows": 4
+ },
+ "road": {
+  "file": "res://assets/tilesets/road.png",
+  "w": 16,
+  "h": 16,
+  "cols": 16,
+  "rows": 1
+ },
+ "bridge": {
+  "file": "res://assets/tilesets/bridge.png",
+  "w": 16,
+  "h": 16,
+  "cols": 2,
+  "rows": 1
+ },
+ "fog": {
+  "file": "res://assets/tilesets/fog.png",
+  "w": 16,
+  "h": 16,
+  "cols": 8,
+  "rows": 1
+ },
+ "fog_edge": {
+  "file": "res://assets/tilesets/fog_edge.png",
+  "w": 16,
+  "h": 16,
+  "cols": 20,
+  "rows": 1
+ },
+ "water_large": {
+  "file": "res://assets/tilesets/water_large.png",
+  "w": 64,
+  "h": 64,
+  "cols": 4,
+  "rows": 2
+ }
+}

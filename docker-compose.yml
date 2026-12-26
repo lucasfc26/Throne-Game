@@ -1,0 +1,83 @@
+# Pilha completa: nginx -> servidor -> Postgres/Redis. Copie .env.example para .env antes de subir.
+#   docker compose up -d --build
+name: throne
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: throne
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+      POSTGRES_DB: throne
+    volumes: ["postgres-data:/var/lib/postgresql/data"]
+    networks: [internal]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U throne -d throne"], interval: 5s, timeout: 3s, retries: 20 }
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "volatile-lru"]
+    volumes: ["redis-data:/data"]
+    networks: [internal]
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 5s, timeout: 3s, retries: 20 }
+
+  server:
+    build: { context: ., dockerfile: infrastructure/docker/server.Dockerfile }
+    image: throne-server
+    restart: unless-stopped
+    init: true
+    # tempo para terminar a rodada em andamento e gravar
+    stop_grace_period: 30s
+    environment:
+      NODE_ENV: production
+      PORT: 8787
+      TRUST_PROXY: 1
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      JWT_SECRET: ${JWT_SECRET:?defina JWT_SECRET no .env}
+      THRONE_STORAGE: postgres
+      THRONE_REDIS: "on"
+      # a senha entra na URL: use só letras e números (openssl rand -hex 24)
+      DATABASE_URL: postgresql://throne:${POSTGRES_PASSWORD}@postgres:5432/throne
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    networks: [internal, edge]
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+      # só DOMAIN é substituído; as variáveis do próprio nginx ficam intactas
+      NGINX_ENVSUBST_FILTER: ^DOMAIN$$
+    # 8787 é o endereço padrão do cliente. Em produção: HTTP_PORT=80, HTTPS_PORT=443, NGINX_MODE=https
+    ports:
+      - "${HTTP_PORT:-8787}:80"
+      - "${HTTPS_PORT:-8443}:443"
+    volumes:
+      - ./infrastructure/nginx/${NGINX_MODE:-http}.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./infrastructure/nginx/proxy.conf:/etc/nginx/throne-proxy.conf:ro
+      - certbot-www:/var/www/certbot:ro
+      - certbot-certs:/etc/letsencrypt:ro
+    depends_on:
+      server: { condition: service_healthy }
+    networks: [edge]
+    healthcheck: { test: ["CMD-SHELL", "nc -z 127.0.0.1 80"], interval: 10s, timeout: 3s, retries: 6 }
+
+  # Uso avulso para emitir e renovar o certificado (documentation/DEPLOY.md).
+  certbot:
+    image: certbot/certbot:latest
+    profiles: [tls]
+    volumes:
+      - certbot-www:/var/www/certbot
+      - certbot-certs:/etc/letsencrypt
+
+networks:
+  internal: { internal: true }
+  edge: {}
+volumes:
+  postgres-data:
+  redis-data:
+  certbot-www:
+  certbot-certs:

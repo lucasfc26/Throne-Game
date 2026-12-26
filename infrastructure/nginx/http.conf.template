@@ -1,0 +1,7 @@
+server {
+  listen 80 default_server;
+  server_name ${DOMAIN};
+  # validação do certbot antes de ativar o HTTPS
+  location /.well-known/acme-challenge/ { root /var/www/certbot; }
+  include /etc/nginx/throne-proxy.conf;
+}

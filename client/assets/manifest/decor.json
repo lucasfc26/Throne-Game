@@ -1,0 +1,1161 @@
+{
+ "oak_a": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 0,
+  "y": 90,
+  "w": 32,
+  "h": 34,
+  "foot": [
+   14,
+   30
+  ],
+  "biomes": [
+   "plains"
+  ],
+  "weight": 6,
+  "frames": 1
+ },
+ "oak_b": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 196,
+  "y": 90,
+  "w": 28,
+  "h": 30,
+  "foot": [
+   12,
+   26
+  ],
+  "biomes": [
+   "plains",
+   "forest"
+  ],
+  "weight": 5,
+  "frames": 1
+ },
+ "oak_c": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 96,
+  "y": 124,
+  "w": 24,
+  "h": 24,
+  "foot": [
+   10,
+   20
+  ],
+  "biomes": [
+   "plains"
+  ],
+  "weight": 5,
+  "frames": 1
+ },
+ "oak_big": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 0,
+  "y": 0,
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   44
+  ],
+  "biomes": [
+   "forest"
+  ],
+  "weight": 3,
+  "frames": 1
+ },
+ "forest_a": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 48,
+  "y": 48,
+  "w": 32,
+  "h": 40,
+  "foot": [
+   14,
+   36
+  ],
+  "biomes": [
+   "forest"
+  ],
+  "weight": 7,
+  "frames": 1
+ },
+ "forest_b": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 254,
+  "y": 48,
+  "w": 32,
+  "h": 36,
+  "foot": [
+   14,
+   32
+  ],
+  "biomes": [
+   "forest"
+  ],
+  "weight": 7,
+  "frames": 1
+ },
+ "autumn": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 286,
+  "y": 48,
+  "w": 32,
+  "h": 36,
+  "foot": [
+   14,
+   32
+  ],
+  "biomes": [
+   "forest"
+  ],
+  "weight": 1,
+  "frames": 1
+ },
+ "apple": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 224,
+  "y": 90,
+  "w": 28,
+  "h": 30,
+  "foot": [
+   12,
+   26
+  ],
+  "biomes": [
+   "plains"
+  ],
+  "weight": 1,
+  "frames": 1
+ },
+ "birch": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 150,
+  "y": 48,
+  "w": 24,
+  "h": 38,
+  "foot": [
+   10,
+   34
+  ],
+  "biomes": [
+   "forest",
+   "plains"
+  ],
+  "weight": 2,
+  "frames": 1
+ },
+ "pine_a": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 268,
+  "y": 0,
+  "w": 26,
+  "h": 42,
+  "foot": [
+   11,
+   38
+  ],
+  "biomes": [
+   "forest",
+   "mountains"
+  ],
+  "weight": 4,
+  "frames": 1
+ },
+ "pine_b": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 112,
+  "y": 90,
+  "w": 22,
+  "h": 32,
+  "foot": [
+   9,
+   28
+  ],
+  "biomes": [
+   "forest",
+   "mountains"
+  ],
+  "weight": 4,
+  "frames": 1
+ },
+ "pine_snow_a": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 192,
+  "y": 0,
+  "w": 28,
+  "h": 46,
+  "foot": [
+   12,
+   42
+  ],
+  "biomes": [
+   "snow"
+  ],
+  "weight": 6,
+  "frames": 1
+ },
+ "pine_snow_b": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 32,
+  "y": 90,
+  "w": 24,
+  "h": 34,
+  "foot": [
+   10,
+   30
+  ],
+  "biomes": [
+   "snow"
+  ],
+  "weight": 6,
+  "frames": 1
+ },
+ "pine_snow_c": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 120,
+  "y": 124,
+  "w": 20,
+  "h": 24,
+  "foot": [
+   8,
+   20
+  ],
+  "biomes": [
+   "snow"
+  ],
+  "weight": 4,
+  "frames": 1
+ },
+ "dead_a": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 56,
+  "y": 90,
+  "w": 28,
+  "h": 34,
+  "foot": [
+   12,
+   30
+  ],
+  "biomes": [
+   "swamp",
+   "desert"
+  ],
+  "weight": 3,
+  "frames": 1
+ },
+ "dead_b": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 358,
+  "y": 90,
+  "w": 24,
+  "h": 26,
+  "foot": [
+   10,
+   22
+  ],
+  "biomes": [
+   "swamp"
+  ],
+  "weight": 3,
+  "frames": 1
+ },
+ "dead_snow": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 252,
+  "y": 90,
+  "w": 26,
+  "h": 30,
+  "foot": [
+   11,
+   26
+  ],
+  "biomes": [
+   "snow"
+  ],
+  "weight": 1,
+  "frames": 1
+ },
+ "willow": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 174,
+  "y": 48,
+  "w": 36,
+  "h": 38,
+  "foot": [
+   16,
+   34
+  ],
+  "biomes": [
+   "swamp"
+  ],
+  "weight": 5,
+  "frames": 1
+ },
+ "swamp_tree": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 80,
+  "y": 48,
+  "w": 30,
+  "h": 40,
+  "foot": [
+   13,
+   36
+  ],
+  "biomes": [
+   "swamp"
+  ],
+  "weight": 4,
+  "frames": 1
+ },
+ "reeds_a": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 288,
+  "y": 124,
+  "w": 18,
+  "h": 20,
+  "foot": [
+   7,
+   16
+  ],
+  "biomes": [
+   "swamp"
+  ],
+  "weight": 6,
+  "frames": 1
+ },
+ "reeds_b": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 100,
+  "y": 170,
+  "w": 14,
+  "h": 14,
+  "foot": [
+   5,
+   10
+  ],
+  "biomes": [
+   "swamp",
+   "water"
+  ],
+  "weight": 5,
+  "frames": 1
+ },
+ "swamp_pool": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 104,
+  "y": 150,
+  "w": 30,
+  "h": 18,
+  "foot": [
+   13,
+   14
+  ],
+  "biomes": [
+   "swamp"
+  ],
+  "weight": 3,
+  "frames": 1
+ },
+ "palm_a": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 84,
+  "y": 90,
+  "w": 28,
+  "h": 34,
+  "foot": [
+   12,
+   30
+  ],
+  "biomes": [
+   "desert"
+  ],
+  "weight": 3,
+  "frames": 1
+ },
+ "palm_b": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 314,
+  "y": 90,
+  "w": 26,
+  "h": 28,
+  "foot": [
+   11,
+   24
+  ],
+  "biomes": [
+   "desert"
+  ],
+  "weight": 3,
+  "frames": 1
+ },
+ "oasis": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 294,
+  "y": 0,
+  "w": 48,
+  "h": 42,
+  "foot": [
+   23,
+   35
+  ],
+  "biomes": [
+   "desert"
+  ],
+  "weight": 0.6,
+  "frames": 1
+ },
+ "cactus_a": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 140,
+  "y": 124,
+  "w": 18,
+  "h": 24,
+  "foot": [
+   7,
+   20
+  ],
+  "biomes": [
+   "desert"
+  ],
+  "weight": 5,
+  "frames": 1
+ },
+ "cactus_b": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 134,
+  "y": 150,
+  "w": 16,
+  "h": 18,
+  "foot": [
+   6,
+   14
+  ],
+  "biomes": [
+   "desert"
+  ],
+  "weight": 5,
+  "frames": 1
+ },
+ "cactus_c": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 340,
+  "y": 90,
+  "w": 18,
+  "h": 28,
+  "foot": [
+   7,
+   24
+  ],
+  "biomes": [
+   "desert"
+  ],
+  "weight": 2,
+  "frames": 1
+ },
+ "scrub": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 0,
+  "y": 186,
+  "w": 16,
+  "h": 12,
+  "foot": [
+   6,
+   8
+  ],
+  "biomes": [
+   "desert"
+  ],
+  "weight": 5,
+  "frames": 1
+ },
+ "bones": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 114,
+  "y": 170,
+  "w": 20,
+  "h": 14,
+  "foot": [
+   8,
+   10
+  ],
+  "biomes": [
+   "desert",
+   "swamp"
+  ],
+  "weight": 1,
+  "frames": 1
+ },
+ "dune_rock": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 150,
+  "y": 150,
+  "w": 24,
+  "h": 18,
+  "foot": [
+   10,
+   14
+  ],
+  "biomes": [
+   "desert"
+  ],
+  "weight": 3,
+  "frames": 1
+ },
+ "mesa": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 0,
+  "y": 48,
+  "w": 48,
+  "h": 42,
+  "foot": [
+   22,
+   38
+  ],
+  "biomes": [
+   "desert"
+  ],
+  "weight": 1,
+  "frames": 1
+ },
+ "rock_a": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 174,
+  "y": 150,
+  "w": 22,
+  "h": 18,
+  "foot": [
+   9,
+   14
+  ],
+  "biomes": [
+   "plains",
+   "mountains",
+   "forest"
+  ],
+  "weight": 3,
+  "frames": 1
+ },
+ "rock_b": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 302,
+  "y": 170,
+  "w": 16,
+  "h": 13,
+  "foot": [
+   6,
+   9
+  ],
+  "biomes": [
+   "plains",
+   "mountains",
+   "swamp"
+  ],
+  "weight": 3,
+  "frames": 1
+ },
+ "rock_moss": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 306,
+  "y": 124,
+  "w": 24,
+  "h": 20,
+  "foot": [
+   10,
+   16
+  ],
+  "biomes": [
+   "forest",
+   "swamp"
+  ],
+  "weight": 3,
+  "frames": 1
+ },
+ "rock_snow": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 330,
+  "y": 124,
+  "w": 24,
+  "h": 20,
+  "foot": [
+   10,
+   16
+  ],
+  "biomes": [
+   "snow"
+  ],
+  "weight": 4,
+  "frames": 1
+ },
+ "crag": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 134,
+  "y": 90,
+  "w": 30,
+  "h": 32,
+  "foot": [
+   13,
+   28
+  ],
+  "biomes": [
+   "mountains"
+  ],
+  "weight": 4,
+  "frames": 1
+ },
+ "ice": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 0,
+  "y": 124,
+  "w": 26,
+  "h": 26,
+  "foot": [
+   11,
+   22
+  ],
+  "biomes": [
+   "snow"
+  ],
+  "weight": 1,
+  "frames": 1
+ },
+ "mountain_a": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 48,
+  "y": 0,
+  "w": 48,
+  "h": 48,
+  "foot": [
+   23,
+   42
+  ],
+  "biomes": [
+   "mountains"
+  ],
+  "weight": 4,
+  "frames": 1
+ },
+ "mountain_b": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 96,
+  "y": 0,
+  "w": 48,
+  "h": 48,
+  "foot": [
+   23,
+   42
+  ],
+  "biomes": [
+   "mountains"
+  ],
+  "weight": 4,
+  "frames": 1
+ },
+ "mountain_c": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 318,
+  "y": 48,
+  "w": 40,
+  "h": 36,
+  "foot": [
+   19,
+   31
+  ],
+  "biomes": [
+   "mountains"
+  ],
+  "weight": 5,
+  "frames": 1
+ },
+ "mountain_d": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 164,
+  "y": 90,
+  "w": 32,
+  "h": 32,
+  "foot": [
+   15,
+   27
+  ],
+  "biomes": [
+   "mountains"
+  ],
+  "weight": 5,
+  "frames": 1
+ },
+ "mountain_green": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 210,
+  "y": 48,
+  "w": 44,
+  "h": 38,
+  "foot": [
+   21,
+   33
+  ],
+  "biomes": [
+   "plains",
+   "forest"
+  ],
+  "weight": 0.7,
+  "frames": 1
+ },
+ "mountain_snow_a": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 144,
+  "y": 0,
+  "w": 48,
+  "h": 48,
+  "foot": [
+   23,
+   42
+  ],
+  "biomes": [
+   "snow",
+   "mountains"
+  ],
+  "weight": 2,
+  "frames": 1
+ },
+ "mountain_snow_b": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 110,
+  "y": 48,
+  "w": 40,
+  "h": 40,
+  "foot": [
+   19,
+   35
+  ],
+  "biomes": [
+   "snow"
+  ],
+  "weight": 3,
+  "frames": 1
+ },
+ "volcano": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 220,
+  "y": 0,
+  "w": 48,
+  "h": 44,
+  "foot": [
+   23,
+   38
+  ],
+  "biomes": [
+   "mountains"
+  ],
+  "weight": 0.4,
+  "frames": 1
+ },
+ "flowers_a": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 318,
+  "y": 170,
+  "w": 18,
+  "h": 13,
+  "foot": [
+   7,
+   9
+  ],
+  "biomes": [
+   "plains"
+  ],
+  "weight": 5,
+  "frames": 1
+ },
+ "flowers_b": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 336,
+  "y": 170,
+  "w": 18,
+  "h": 13,
+  "foot": [
+   7,
+   9
+  ],
+  "biomes": [
+   "plains"
+  ],
+  "weight": 5,
+  "frames": 1
+ },
+ "flowers_c": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 354,
+  "y": 170,
+  "w": 18,
+  "h": 13,
+  "foot": [
+   7,
+   9
+  ],
+  "biomes": [
+   "plains",
+   "forest"
+  ],
+  "weight": 4,
+  "frames": 1
+ },
+ "bush_a": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 64,
+  "y": 170,
+  "w": 18,
+  "h": 15,
+  "foot": [
+   7,
+   11
+  ],
+  "biomes": [
+   "plains",
+   "forest"
+  ],
+  "weight": 5,
+  "frames": 1
+ },
+ "bush_berry": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 82,
+  "y": 170,
+  "w": 18,
+  "h": 15,
+  "foot": [
+   7,
+   11
+  ],
+  "biomes": [
+   "forest"
+  ],
+  "weight": 2,
+  "frames": 1
+ },
+ "fern": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 124,
+  "y": 186,
+  "w": 14,
+  "h": 11,
+  "foot": [
+   5,
+   7
+  ],
+  "biomes": [
+   "forest"
+  ],
+  "weight": 5,
+  "frames": 1
+ },
+ "mushrooms": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 138,
+  "y": 186,
+  "w": 14,
+  "h": 11,
+  "foot": [
+   5,
+   7
+  ],
+  "biomes": [
+   "forest",
+   "swamp"
+  ],
+  "weight": 2,
+  "frames": 1
+ },
+ "stump": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 16,
+  "y": 186,
+  "w": 14,
+  "h": 12,
+  "foot": [
+   5,
+   8
+  ],
+  "biomes": [
+   "forest",
+   "plains"
+  ],
+  "weight": 2,
+  "frames": 1
+ },
+ "log": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 30,
+  "y": 186,
+  "w": 22,
+  "h": 12,
+  "foot": [
+   9,
+   8
+  ],
+  "biomes": [
+   "forest"
+  ],
+  "weight": 2,
+  "frames": 1
+ },
+ "wheat_a": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 26,
+  "y": 124,
+  "w": 34,
+  "h": 26,
+  "foot": [
+   15,
+   22
+  ],
+  "biomes": [
+   "plains"
+  ],
+  "weight": 1.4,
+  "frames": 1
+ },
+ "wheat_b": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 354,
+  "y": 124,
+  "w": 26,
+  "h": 20,
+  "foot": [
+   11,
+   16
+  ],
+  "biomes": [
+   "plains"
+  ],
+  "weight": 1.4,
+  "frames": 1
+ },
+ "haystack": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 224,
+  "y": 150,
+  "w": 18,
+  "h": 16,
+  "foot": [
+   7,
+   12
+  ],
+  "biomes": [
+   "plains"
+  ],
+  "weight": 1,
+  "frames": 1
+ },
+ "ruins_a": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 278,
+  "y": 90,
+  "w": 36,
+  "h": 30,
+  "foot": [
+   16,
+   26
+  ],
+  "biomes": [
+   "plains",
+   "forest",
+   "swamp"
+  ],
+  "weight": 0.6,
+  "frames": 1
+ },
+ "ruins_b": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 158,
+  "y": 124,
+  "w": 34,
+  "h": 24,
+  "foot": [
+   15,
+   20
+  ],
+  "biomes": [
+   "desert",
+   "mountains",
+   "snow"
+  ],
+  "weight": 0.6,
+  "frames": 1
+ },
+ "standing_stones": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 60,
+  "y": 124,
+  "w": 36,
+  "h": 26,
+  "foot": [
+   16,
+   22
+  ],
+  "biomes": [
+   "plains",
+   "forest",
+   "snow"
+  ],
+  "weight": 0.4,
+  "frames": 1
+ },
+ "signpost": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 0,
+  "y": 150,
+  "w": 16,
+  "h": 20,
+  "foot": [
+   6,
+   16
+  ],
+  "biomes": [
+   "plains",
+   "forest"
+  ],
+  "weight": 0.6,
+  "frames": 1
+ },
+ "deer": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 16,
+  "y": 150,
+  "w": 22,
+  "h": 20,
+  "foot": [
+   9,
+   16
+  ],
+  "biomes": [
+   "forest",
+   "plains"
+  ],
+  "weight": 0.8,
+  "frames": 4,
+  "fps": 3
+ },
+ "wolf": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 242,
+  "y": 150,
+  "w": 20,
+  "h": 16,
+  "foot": [
+   8,
+   12
+  ],
+  "biomes": [
+   "forest",
+   "snow",
+   "mountains"
+  ],
+  "weight": 0.7,
+  "frames": 4,
+  "fps": 3
+ },
+ "sheep": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 134,
+  "y": 170,
+  "w": 20,
+  "h": 14,
+  "foot": [
+   8,
+   10
+  ],
+  "biomes": [
+   "plains"
+  ],
+  "weight": 1,
+  "frames": 4,
+  "fps": 3
+ },
+ "crows": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 214,
+  "y": 170,
+  "w": 22,
+  "h": 14,
+  "foot": [
+   9,
+   10
+  ],
+  "biomes": [
+   "swamp",
+   "plains",
+   "snow"
+  ],
+  "weight": 0.6,
+  "frames": 4,
+  "fps": 3
+ },
+ "camel": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 192,
+  "y": 124,
+  "w": 24,
+  "h": 22,
+  "foot": [
+   10,
+   18
+  ],
+  "biomes": [
+   "desert"
+  ],
+  "weight": 0.7,
+  "frames": 4,
+  "fps": 3
+ },
+ "fish": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 52,
+  "y": 186,
+  "w": 18,
+  "h": 12,
+  "foot": [
+   7,
+   8
+  ],
+  "biomes": [
+   "water"
+  ],
+  "weight": 1,
+  "frames": 4,
+  "fps": 3
+ },
+ "sea_rocks": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 196,
+  "y": 150,
+  "w": 28,
+  "h": 18,
+  "foot": [
+   12,
+   14
+  ],
+  "biomes": [
+   "water"
+  ],
+  "weight": 1.2,
+  "frames": 1
+ },
+ "campfire": {
+  "file": "res://assets/sprites/decor/decor.png",
+  "x": 0,
+  "y": 170,
+  "w": 16,
+  "h": 16,
+  "foot": [
+   6,
+   12
+  ],
+  "biomes": [
+   "plains",
+   "forest",
+   "snow"
+  ],
+  "weight": 0.3,
+  "frames": 4,
+  "fps": 8
+ }
+}

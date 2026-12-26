@@ -1,0 +1,1353 @@
+{
+ "gold": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 1,
+  "y": 1,
+  "w": 16,
+  "h": 16
+ },
+ "wood": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 19,
+  "y": 1,
+  "w": 16,
+  "h": 16
+ },
+ "stone": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 37,
+  "y": 1,
+  "w": 16,
+  "h": 16
+ },
+ "iron": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 55,
+  "y": 1,
+  "w": 16,
+  "h": 16
+ },
+ "food": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 73,
+  "y": 1,
+  "w": 16,
+  "h": 16
+ },
+ "arcane": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 91,
+  "y": 1,
+  "w": 16,
+  "h": 16
+ },
+ "influence": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 109,
+  "y": 1,
+  "w": 16,
+  "h": 16
+ },
+ "population": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 127,
+  "y": 1,
+  "w": 16,
+  "h": 16
+ },
+ "morale": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 145,
+  "y": 1,
+  "w": 16,
+  "h": 16
+ },
+ "happiness": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 163,
+  "y": 1,
+  "w": 16,
+  "h": 16
+ },
+ "security": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 181,
+  "y": 1,
+  "w": 16,
+  "h": 16
+ },
+ "reputation": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 199,
+  "y": 1,
+  "w": 16,
+  "h": 16
+ },
+ "prestige": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 217,
+  "y": 1,
+  "w": 16,
+  "h": 16
+ },
+ "sword_attack": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 235,
+  "y": 1,
+  "w": 16,
+  "h": 16
+ },
+ "shield_defense": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 253,
+  "y": 1,
+  "w": 16,
+  "h": 16
+ },
+ "speed": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 271,
+  "y": 1,
+  "w": 16,
+  "h": 16
+ },
+ "range": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 1,
+  "y": 19,
+  "w": 16,
+  "h": 16
+ },
+ "heart": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 19,
+  "y": 19,
+  "w": 16,
+  "h": 16
+ },
+ "general": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 37,
+  "y": 19,
+  "w": 16,
+  "h": 16
+ },
+ "army": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 55,
+  "y": 19,
+  "w": 16,
+  "h": 16
+ },
+ "territory": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 73,
+  "y": 19,
+  "w": 16,
+  "h": 16
+ },
+ "clock": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 91,
+  "y": 19,
+  "w": 16,
+  "h": 16
+ },
+ "round": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 109,
+  "y": 19,
+  "w": 16,
+  "h": 16
+ },
+ "eye": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 127,
+  "y": 19,
+  "w": 16,
+  "h": 16
+ },
+ "fog": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 145,
+  "y": 19,
+  "w": 16,
+  "h": 16
+ },
+ "lock": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 163,
+  "y": 19,
+  "w": 16,
+  "h": 16
+ },
+ "check": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 181,
+  "y": 19,
+  "w": 16,
+  "h": 16
+ },
+ "cross": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 199,
+  "y": 19,
+  "w": 16,
+  "h": 16
+ },
+ "plus": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 217,
+  "y": 19,
+  "w": 16,
+  "h": 16
+ },
+ "minus": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 235,
+  "y": 19,
+  "w": 16,
+  "h": 16
+ },
+ "arrow_left": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 253,
+  "y": 19,
+  "w": 16,
+  "h": 16
+ },
+ "arrow_right": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 271,
+  "y": 19,
+  "w": 16,
+  "h": 16
+ },
+ "arrow_up": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 1,
+  "y": 37,
+  "w": 16,
+  "h": 16
+ },
+ "arrow_down": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 19,
+  "y": 37,
+  "w": 16,
+  "h": 16
+ },
+ "play": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 37,
+  "y": 37,
+  "w": 16,
+  "h": 16
+ },
+ "pause": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 55,
+  "y": 37,
+  "w": 16,
+  "h": 16
+ },
+ "fast": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 73,
+  "y": 37,
+  "w": 16,
+  "h": 16
+ },
+ "slow": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 91,
+  "y": 37,
+  "w": 16,
+  "h": 16
+ },
+ "restart": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 109,
+  "y": 37,
+  "w": 16,
+  "h": 16
+ },
+ "skip": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 127,
+  "y": 37,
+  "w": 16,
+  "h": 16
+ },
+ "camera": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 145,
+  "y": 37,
+  "w": 16,
+  "h": 16
+ },
+ "settings": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 163,
+  "y": 37,
+  "w": 16,
+  "h": 16
+ },
+ "chat": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 181,
+  "y": 37,
+  "w": 16,
+  "h": 16
+ },
+ "bell": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 199,
+  "y": 37,
+  "w": 16,
+  "h": 16
+ },
+ "home": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 217,
+  "y": 37,
+  "w": 16,
+  "h": 16
+ },
+ "kingdom": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 235,
+  "y": 37,
+  "w": 16,
+  "h": 16
+ },
+ "economy": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 253,
+  "y": 37,
+  "w": 16,
+  "h": 16
+ },
+ "construction": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 271,
+  "y": 37,
+  "w": 16,
+  "h": 16
+ },
+ "military": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 1,
+  "y": 55,
+  "w": 16,
+  "h": 16
+ },
+ "diplomacy": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 19,
+  "y": 55,
+  "w": 16,
+  "h": 16
+ },
+ "technology": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 37,
+  "y": 55,
+  "w": 16,
+  "h": 16
+ },
+ "exploration": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 55,
+  "y": 55,
+  "w": 16,
+  "h": 16
+ },
+ "espionage": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 73,
+  "y": 55,
+  "w": 16,
+  "h": 16
+ },
+ "war": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 91,
+  "y": 55,
+  "w": 16,
+  "h": 16
+ },
+ "peace": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 109,
+  "y": 55,
+  "w": 16,
+  "h": 16
+ },
+ "treaty": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 127,
+  "y": 55,
+  "w": 16,
+  "h": 16
+ },
+ "alliance": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 145,
+  "y": 55,
+  "w": 16,
+  "h": 16
+ },
+ "betrayal": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 163,
+  "y": 55,
+  "w": 16,
+  "h": 16
+ },
+ "trade": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 181,
+  "y": 55,
+  "w": 16,
+  "h": 16
+ },
+ "vassal": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 199,
+  "y": 55,
+  "w": 16,
+  "h": 16
+ },
+ "prisoner": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 217,
+  "y": 55,
+  "w": 16,
+  "h": 16
+ },
+ "tax": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 235,
+  "y": 55,
+  "w": 16,
+  "h": 16
+ },
+ "storage": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 253,
+  "y": 55,
+  "w": 16,
+  "h": 16
+ },
+ "hammer": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 271,
+  "y": 55,
+  "w": 16,
+  "h": 16
+ },
+ "tent": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 1,
+  "y": 73,
+  "w": 16,
+  "h": 16
+ },
+ "skull": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 19,
+  "y": 73,
+  "w": 16,
+  "h": 16
+ },
+ "wound": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 37,
+  "y": 73,
+  "w": 16,
+  "h": 16
+ },
+ "loot": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 55,
+  "y": 73,
+  "w": 16,
+  "h": 16
+ },
+ "flag": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 73,
+  "y": 73,
+  "w": 16,
+  "h": 16
+ },
+ "map": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 91,
+  "y": 73,
+  "w": 16,
+  "h": 16
+ },
+ "music": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 109,
+  "y": 73,
+  "w": 16,
+  "h": 16
+ },
+ "sound": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 127,
+  "y": 73,
+  "w": 16,
+  "h": 16
+ },
+ "user": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 145,
+  "y": 73,
+  "w": 16,
+  "h": 16
+ },
+ "crown": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 163,
+  "y": 73,
+  "w": 16,
+  "h": 16
+ },
+ "dice": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 181,
+  "y": 73,
+  "w": 16,
+  "h": 16
+ },
+ "trophy": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 199,
+  "y": 73,
+  "w": 16,
+  "h": 16
+ },
+ "scroll": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 217,
+  "y": 73,
+  "w": 16,
+  "h": 16
+ },
+ "book": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 235,
+  "y": 73,
+  "w": 16,
+  "h": 16
+ },
+ "door": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 253,
+  "y": 73,
+  "w": 16,
+  "h": 16
+ },
+ "sun": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 271,
+  "y": 73,
+  "w": 16,
+  "h": 16
+ },
+ "rain": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 1,
+  "y": 91,
+  "w": 16,
+  "h": 16
+ },
+ "storm": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 19,
+  "y": 91,
+  "w": 16,
+  "h": 16
+ },
+ "fog_weather": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 37,
+  "y": 91,
+  "w": 16,
+  "h": 16
+ },
+ "snow_weather": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 55,
+  "y": 91,
+  "w": 16,
+  "h": 16
+ },
+ "bot": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 73,
+  "y": 91,
+  "w": 16,
+  "h": 16
+ },
+ "host": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 91,
+  "y": 91,
+  "w": 16,
+  "h": 16
+ },
+ "ready": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 109,
+  "y": 91,
+  "w": 16,
+  "h": 16
+ },
+ "wifi": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 127,
+  "y": 91,
+  "w": 16,
+  "h": 16
+ },
+ "warning": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 145,
+  "y": 91,
+  "w": 16,
+  "h": 16
+ },
+ "info": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 163,
+  "y": 91,
+  "w": 16,
+  "h": 16
+ },
+ "trait_strategist": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 181,
+  "y": 91,
+  "w": 16,
+  "h": 16
+ },
+ "trait_aggressive": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 199,
+  "y": 91,
+  "w": 16,
+  "h": 16
+ },
+ "trait_defensive": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 217,
+  "y": 91,
+  "w": 16,
+  "h": 16
+ },
+ "trait_inspiring": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 235,
+  "y": 91,
+  "w": 16,
+  "h": 16
+ },
+ "trait_ruthless": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 253,
+  "y": 91,
+  "w": 16,
+  "h": 16
+ },
+ "trait_siege_master": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 271,
+  "y": 91,
+  "w": 16,
+  "h": 16
+ },
+ "strategy_balanced": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 1,
+  "y": 109,
+  "w": 16,
+  "h": 16
+ },
+ "strategy_assault": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 19,
+  "y": 109,
+  "w": 16,
+  "h": 16
+ },
+ "strategy_flanking": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 37,
+  "y": 109,
+  "w": 16,
+  "h": 16
+ },
+ "strategy_cautious": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 55,
+  "y": 109,
+  "w": 16,
+  "h": 16
+ },
+ "strategy_prolonged_siege": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 73,
+  "y": 109,
+  "w": 16,
+  "h": 16
+ },
+ "strategy_hold": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 91,
+  "y": 109,
+  "w": 16,
+  "h": 16
+ },
+ "strategy_sally": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 109,
+  "y": 109,
+  "w": 16,
+  "h": 16
+ },
+ "strategy_skirmish": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 127,
+  "y": 109,
+  "w": 16,
+  "h": 16
+ },
+ "strategy_last_stand": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 145,
+  "y": 109,
+  "w": 16,
+  "h": 16
+ },
+ "spy_scout_armies": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 163,
+  "y": 109,
+  "w": 16,
+  "h": 16
+ },
+ "spy_scout_resources": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 181,
+  "y": 109,
+  "w": 16,
+  "h": 16
+ },
+ "spy_scout_buildings": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 199,
+  "y": 109,
+  "w": 16,
+  "h": 16
+ },
+ "spy_uncover_treaties": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 217,
+  "y": 109,
+  "w": 16,
+  "h": 16
+ },
+ "spy_sabotage": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 235,
+  "y": 109,
+  "w": 16,
+  "h": 16
+ },
+ "spy_steal": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 253,
+  "y": 109,
+  "w": 16,
+  "h": 16
+ },
+ "spy_false_intel": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 271,
+  "y": 109,
+  "w": 16,
+  "h": 16
+ },
+ "spy_detect_plans": {
+  "file": "res://assets/ui/icons_16.png",
+  "x": 1,
+  "y": 127,
+  "w": 16,
+  "h": 16
+ },
+ "unit_militia": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 1,
+  "y": 1,
+  "w": 24,
+  "h": 24
+ },
+ "unit_infantry": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 27,
+  "y": 1,
+  "w": 24,
+  "h": 24
+ },
+ "unit_spearman": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 53,
+  "y": 1,
+  "w": 24,
+  "h": 24
+ },
+ "unit_archer": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 79,
+  "y": 1,
+  "w": 24,
+  "h": 24
+ },
+ "unit_crossbowman": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 105,
+  "y": 1,
+  "w": 24,
+  "h": 24
+ },
+ "unit_light_cavalry": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 131,
+  "y": 1,
+  "w": 24,
+  "h": 24
+ },
+ "unit_heavy_cavalry": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 157,
+  "y": 1,
+  "w": 24,
+  "h": 24
+ },
+ "unit_knight": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 183,
+  "y": 1,
+  "w": 24,
+  "h": 24
+ },
+ "unit_mercenary": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 209,
+  "y": 1,
+  "w": 24,
+  "h": 24
+ },
+ "unit_ram": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 235,
+  "y": 1,
+  "w": 24,
+  "h": 24
+ },
+ "unit_catapult": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 261,
+  "y": 1,
+  "w": 24,
+  "h": 24
+ },
+ "unit_trebuchet": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 287,
+  "y": 1,
+  "w": 24,
+  "h": 24
+ },
+ "unit_siege_tower": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 313,
+  "y": 1,
+  "w": 24,
+  "h": 24
+ },
+ "unit_adventurer": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 339,
+  "y": 1,
+  "w": 24,
+  "h": 24
+ },
+ "unit_bandit": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 365,
+  "y": 1,
+  "w": 24,
+  "h": 24
+ },
+ "unit_goblin": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 391,
+  "y": 1,
+  "w": 24,
+  "h": 24
+ },
+ "unit_skeleton": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 1,
+  "y": 27,
+  "w": 24,
+  "h": 24
+ },
+ "unit_orc": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 27,
+  "y": 27,
+  "w": 24,
+  "h": 24
+ },
+ "unit_troll": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 53,
+  "y": 27,
+  "w": 24,
+  "h": 24
+ },
+ "unit_dragon": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 79,
+  "y": 27,
+  "w": 24,
+  "h": 24
+ },
+ "tech_agriculture": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 105,
+  "y": 27,
+  "w": 24,
+  "h": 24
+ },
+ "tech_commerce": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 131,
+  "y": 27,
+  "w": 24,
+  "h": 24
+ },
+ "tech_mining": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 157,
+  "y": 27,
+  "w": 24,
+  "h": 24
+ },
+ "tech_administration": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 183,
+  "y": 27,
+  "w": 24,
+  "h": 24
+ },
+ "tech_logistics": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 209,
+  "y": 27,
+  "w": 24,
+  "h": 24
+ },
+ "tech_metallurgy": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 235,
+  "y": 27,
+  "w": 24,
+  "h": 24
+ },
+ "tech_armor": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 261,
+  "y": 27,
+  "w": 24,
+  "h": 24
+ },
+ "tech_advanced_weapons": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 287,
+  "y": 27,
+  "w": 24,
+  "h": 24
+ },
+ "tech_heavy_cavalry_doctrine": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 313,
+  "y": 27,
+  "w": 24,
+  "h": 24
+ },
+ "tech_siege_engineering": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 339,
+  "y": 27,
+  "w": 24,
+  "h": 24
+ },
+ "tech_reinforced_walls": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 365,
+  "y": 27,
+  "w": 24,
+  "h": 24
+ },
+ "tech_advanced_towers": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 391,
+  "y": 27,
+  "w": 24,
+  "h": 24
+ },
+ "tech_trapcraft": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 1,
+  "y": 53,
+  "w": 24,
+  "h": 24
+ },
+ "tech_fortifications": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 27,
+  "y": 53,
+  "w": 24,
+  "h": 24
+ },
+ "tech_counter_siege": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 53,
+  "y": 53,
+  "w": 24,
+  "h": 24
+ },
+ "tech_medicine": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 79,
+  "y": 53,
+  "w": 24,
+  "h": 24
+ },
+ "tech_cartography": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 105,
+  "y": 53,
+  "w": 24,
+  "h": 24
+ },
+ "tech_diplomacy": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 131,
+  "y": 53,
+  "w": 24,
+  "h": 24
+ },
+ "tech_alchemy": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 157,
+  "y": 53,
+  "w": 24,
+  "h": 24
+ },
+ "tech_magic": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 183,
+  "y": 53,
+  "w": 24,
+  "h": 24
+ },
+ "artifact_crown_of_prosperity": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 209,
+  "y": 53,
+  "w": 24,
+  "h": 24
+ },
+ "artifact_sword_of_old_kings": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 235,
+  "y": 53,
+  "w": 24,
+  "h": 24
+ },
+ "artifact_ancestral_shield": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 261,
+  "y": 53,
+  "w": 24,
+  "h": 24
+ },
+ "artifact_relic_of_protection": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 287,
+  "y": 53,
+  "w": 24,
+  "h": 24
+ },
+ "artifact_arcane_tome": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 313,
+  "y": 53,
+  "w": 24,
+  "h": 24
+ },
+ "artifact_dragon_heart": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 339,
+  "y": 53,
+  "w": 24,
+  "h": 24
+ },
+ "artifact_elven_compass": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 365,
+  "y": 53,
+  "w": 24,
+  "h": 24
+ },
+ "artifact_chalice_of_harvest": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 391,
+  "y": 53,
+  "w": 24,
+  "h": 24
+ },
+ "event_harsh_winter": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 1,
+  "y": 79,
+  "w": 24,
+  "h": 24
+ },
+ "event_drought": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 27,
+  "y": 79,
+  "w": 24,
+  "h": 24
+ },
+ "event_epidemic": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 53,
+  "y": 79,
+  "w": 24,
+  "h": 24
+ },
+ "event_crop_blight": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 79,
+  "y": 79,
+  "w": 24,
+  "h": 24
+ },
+ "event_rebellion": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 105,
+  "y": 79,
+  "w": 24,
+  "h": 24
+ },
+ "event_ore_discovery": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 131,
+  "y": 79,
+  "w": 24,
+  "h": 24
+ },
+ "event_monster_attack": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 157,
+  "y": 79,
+  "w": 24,
+  "h": 24
+ },
+ "event_foreign_merchants": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 183,
+  "y": 79,
+  "w": 24,
+  "h": 24
+ },
+ "event_migration": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 209,
+  "y": 79,
+  "w": 24,
+  "h": 24
+ },
+ "event_dragon_flyover": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 235,
+  "y": 79,
+  "w": 24,
+  "h": 24
+ },
+ "event_ruins_discovered": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 261,
+  "y": 79,
+  "w": 24,
+  "h": 24
+ },
+ "event_noble_wedding": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 287,
+  "y": 79,
+  "w": 24,
+  "h": 24
+ },
+ "event_harvest_festival": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 313,
+  "y": 79,
+  "w": 24,
+  "h": 24
+ },
+ "event_famine": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 339,
+  "y": 79,
+  "w": 24,
+  "h": 24
+ },
+ "event_protests": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 365,
+  "y": 79,
+  "w": 24,
+  "h": 24
+ },
+ "event_refugees": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 391,
+  "y": 79,
+  "w": 24,
+  "h": 24
+ },
+ "event_victory_celebration": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 1,
+  "y": 105,
+  "w": 24,
+  "h": 24
+ },
+ "gold_big": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 27,
+  "y": 105,
+  "w": 24,
+  "h": 24
+ },
+ "wood_big": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 53,
+  "y": 105,
+  "w": 24,
+  "h": 24
+ },
+ "stone_big": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 79,
+  "y": 105,
+  "w": 24,
+  "h": 24
+ },
+ "iron_big": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 105,
+  "y": 105,
+  "w": 24,
+  "h": 24
+ },
+ "food_big": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 131,
+  "y": 105,
+  "w": 24,
+  "h": 24
+ },
+ "arcane_big": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 157,
+  "y": 105,
+  "w": 24,
+  "h": 24
+ },
+ "influence_big": {
+  "file": "res://assets/ui/icons_24.png",
+  "x": 183,
+  "y": 105,
+  "w": 24,
+  "h": 24
+ },
+ "emblem_lion": {
+  "file": "res://assets/ui/icons_32.png",
+  "x": 1,
+  "y": 1,
+  "w": 32,
+  "h": 32
+ },
+ "emblem_eagle": {
+  "file": "res://assets/ui/icons_32.png",
+  "x": 35,
+  "y": 1,
+  "w": 32,
+  "h": 32
+ },
+ "emblem_wolf": {
+  "file": "res://assets/ui/icons_32.png",
+  "x": 69,
+  "y": 1,
+  "w": 32,
+  "h": 32
+ },
+ "emblem_tower": {
+  "file": "res://assets/ui/icons_32.png",
+  "x": 103,
+  "y": 1,
+  "w": 32,
+  "h": 32
+ },
+ "emblem_sword": {
+  "file": "res://assets/ui/icons_32.png",
+  "x": 137,
+  "y": 1,
+  "w": 32,
+  "h": 32
+ },
+ "emblem_tree": {
+  "file": "res://assets/ui/icons_32.png",
+  "x": 171,
+  "y": 1,
+  "w": 32,
+  "h": 32
+ },
+ "emblem_crown": {
+  "file": "res://assets/ui/icons_32.png",
+  "x": 205,
+  "y": 1,
+  "w": 32,
+  "h": 32
+ },
+ "emblem_dragon": {
+  "file": "res://assets/ui/icons_32.png",
+  "x": 239,
+  "y": 1,
+  "w": 32,
+  "h": 32
+ }
+}

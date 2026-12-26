@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://c0y2jlxbt7wg6"
+path="res://.godot/imported/throne_body.fnt-e34d7d49e556f28262d888a8fd08bfe8.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/throne_body.fnt"
+dest_files=["res://.godot/imported/throne_body.fnt-e34d7d49e556f28262d888a8fd08bfe8.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

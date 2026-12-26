@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.tools/
+.env
+*.log
+*.tsbuildinfo
+client/.godot/
+build/
+coverage/
+backups/

@@ -1,0 +1,339 @@
+{
+	"sfx": {
+		"click": {
+			"files": [
+				"res://assets/audio/sfx/click_1.wav",
+				"res://assets/audio/sfx/click_2.wav",
+				"res://assets/audio/sfx/click_3.wav"
+			],
+			"volume_db": -9
+		},
+		"hover": {
+			"files": [
+				"res://assets/audio/sfx/hover_1.wav",
+				"res://assets/audio/sfx/hover_2.wav"
+			],
+			"volume_db": -20
+		},
+		"open": {
+			"files": [
+				"res://assets/audio/sfx/open_1.wav",
+				"res://assets/audio/sfx/open_2.wav"
+			],
+			"volume_db": -10
+		},
+		"close": {
+			"files": [
+				"res://assets/audio/sfx/close_1.wav",
+				"res://assets/audio/sfx/close_2.wav"
+			],
+			"volume_db": -10
+		},
+		"build": {
+			"files": [
+				"res://assets/audio/sfx/build_1.wav",
+				"res://assets/audio/sfx/build_2.wav",
+				"res://assets/audio/sfx/build_3.wav"
+			],
+			"volume_db": -4
+		},
+		"coins": {
+			"files": [
+				"res://assets/audio/sfx/coins_1.wav",
+				"res://assets/audio/sfx/coins_2.wav",
+				"res://assets/audio/sfx/coins_3.wav"
+			],
+			"volume_db": -8
+		},
+		"recruit": {
+			"files": [
+				"res://assets/audio/sfx/recruit_1.wav",
+				"res://assets/audio/sfx/recruit_2.wav"
+			],
+			"volume_db": -6
+		},
+		"step": {
+			"files": [
+				"res://assets/audio/sfx/step_1.wav",
+				"res://assets/audio/sfx/step_2.wav",
+				"res://assets/audio/sfx/step_3.wav"
+			],
+			"volume_db": -15
+		},
+		"march": {
+			"files": [
+				"res://assets/audio/sfx/march_1.wav",
+				"res://assets/audio/sfx/march_2.wav"
+			],
+			"volume_db": -8
+		},
+		"horse": {
+			"files": [
+				"res://assets/audio/sfx/horse_1.wav",
+				"res://assets/audio/sfx/horse_2.wav",
+				"res://assets/audio/sfx/horse_3.wav"
+			],
+			"volume_db": -7
+		},
+		"sword": {
+			"files": [
+				"res://assets/audio/sfx/sword_1.wav",
+				"res://assets/audio/sfx/sword_2.wav",
+				"res://assets/audio/sfx/sword_3.wav"
+			],
+			"volume_db": -6
+		},
+		"shield": {
+			"files": [
+				"res://assets/audio/sfx/shield_1.wav",
+				"res://assets/audio/sfx/shield_2.wav",
+				"res://assets/audio/sfx/shield_3.wav"
+			],
+			"volume_db": -6
+		},
+		"arrow": {
+			"files": [
+				"res://assets/audio/sfx/arrow_1.wav",
+				"res://assets/audio/sfx/arrow_2.wav",
+				"res://assets/audio/sfx/arrow_3.wav"
+			],
+			"volume_db": -9
+		},
+		"bow": {
+			"files": [
+				"res://assets/audio/sfx/bow_1.wav",
+				"res://assets/audio/sfx/bow_2.wav",
+				"res://assets/audio/sfx/bow_3.wav"
+			],
+			"volume_db": -9
+		},
+		"catapult": {
+			"files": [
+				"res://assets/audio/sfx/catapult_1.wav",
+				"res://assets/audio/sfx/catapult_2.wav"
+			],
+			"volume_db": -3
+		},
+		"wall_hit": {
+			"files": [
+				"res://assets/audio/sfx/wall_hit_1.wav",
+				"res://assets/audio/sfx/wall_hit_2.wav",
+				"res://assets/audio/sfx/wall_hit_3.wav"
+			],
+			"volume_db": -2
+		},
+		"gate_break": {
+			"files": [
+				"res://assets/audio/sfx/gate_break_1.wav"
+			],
+			"volume_db": 0
+		},
+		"explosion": {
+			"files": [
+				"res://assets/audio/sfx/explosion_1.wav",
+				"res://assets/audio/sfx/explosion_2.wav"
+			],
+			"volume_db": 0
+		},
+		"horn": {
+			"files": [
+				"res://assets/audio/sfx/horn_1.wav",
+				"res://assets/audio/sfx/horn_2.wav"
+			],
+			"volume_db": -3
+		},
+		"drum": {
+			"files": [
+				"res://assets/audio/sfx/drum_1.wav",
+				"res://assets/audio/sfx/drum_2.wav",
+				"res://assets/audio/sfx/drum_3.wav"
+			],
+			"volume_db": -4
+		},
+		"crowd_cheer": {
+			"files": [
+				"res://assets/audio/sfx/crowd_cheer_1.wav",
+				"res://assets/audio/sfx/crowd_cheer_2.wav"
+			],
+			"volume_db": -7
+		},
+		"crowd_panic": {
+			"files": [
+				"res://assets/audio/sfx/crowd_panic_1.wav",
+				"res://assets/audio/sfx/crowd_panic_2.wav"
+			],
+			"volume_db": -7
+		},
+		"error": {
+			"files": [
+				"res://assets/audio/sfx/error_1.wav"
+			],
+			"volume_db": -9
+		},
+		"notify": {
+			"files": [
+				"res://assets/audio/sfx/notify_1.wav"
+			],
+			"volume_db": -9
+		},
+		"chat": {
+			"files": [
+				"res://assets/audio/sfx/chat_1.wav",
+				"res://assets/audio/sfx/chat_2.wav"
+			],
+			"volume_db": -13
+		},
+		"turn_start": {
+			"files": [
+				"res://assets/audio/sfx/turn_start_1.wav"
+			],
+			"volume_db": -6
+		},
+		"magic": {
+			"files": [
+				"res://assets/audio/sfx/magic_1.wav",
+				"res://assets/audio/sfx/magic_2.wav"
+			],
+			"volume_db": -7
+		},
+		"dragon": {
+			"files": [
+				"res://assets/audio/sfx/dragon_1.wav",
+				"res://assets/audio/sfx/dragon_2.wav"
+			],
+			"volume_db": -1
+		},
+		"death": {
+			"files": [
+				"res://assets/audio/sfx/death_1.wav",
+				"res://assets/audio/sfx/death_2.wav",
+				"res://assets/audio/sfx/death_3.wav"
+			],
+			"volume_db": -9
+		},
+		"page": {
+			"files": [
+				"res://assets/audio/sfx/page_1.wav",
+				"res://assets/audio/sfx/page_2.wav",
+				"res://assets/audio/sfx/page_3.wav"
+			],
+			"volume_db": -11
+		},
+		"treaty": {
+			"files": [
+				"res://assets/audio/sfx/treaty_1.wav"
+			],
+			"volume_db": -6
+		},
+		"betrayal": {
+			"files": [
+				"res://assets/audio/sfx/betrayal_1.wav"
+			],
+			"volume_db": -4
+		},
+		"thunder": {
+			"files": [
+				"res://assets/audio/sfx/thunder_1.wav",
+				"res://assets/audio/sfx/thunder_2.wav"
+			],
+			"volume_db": -4
+		}
+	},
+	"music": {
+		"menu": {
+			"file": "res://assets/audio/music/menu.wav",
+			"frames": 1764000,
+			"rate": 22050,
+			"bpm": 84,
+			"meter": 4,
+			"bars": 28,
+			"volume_db": 0
+		},
+		"kingdom": {
+			"file": "res://assets/audio/music/kingdom.wav",
+			"frames": 1725652,
+			"rate": 22050,
+			"bpm": 92,
+			"meter": 3,
+			"bars": 40,
+			"volume_db": 0
+		},
+		"tension": {
+			"file": "res://assets/audio/music/tension.wav",
+			"frames": 1725652,
+			"rate": 22050,
+			"bpm": 92,
+			"meter": 3,
+			"bars": 40,
+			"volume_db": 0
+		},
+		"diplomacy": {
+			"file": "res://assets/audio/music/diplomacy.wav",
+			"frames": 1603636,
+			"rate": 22050,
+			"bpm": 66,
+			"meter": 4,
+			"bars": 20,
+			"volume_db": 0
+		},
+		"war": {
+			"file": "res://assets/audio/music/war.wav",
+			"frames": 1603636,
+			"rate": 22050,
+			"bpm": 132,
+			"meter": 4,
+			"bars": 40,
+			"volume_db": 0
+		},
+		"victory": {
+			"file": "res://assets/audio/music/victory.wav",
+			"frames": 1372000,
+			"rate": 22050,
+			"bpm": 108,
+			"meter": 4,
+			"bars": 28,
+			"volume_db": 0
+		},
+		"defeat": {
+			"file": "res://assets/audio/music/defeat.wav",
+			"frames": 1411200,
+			"rate": 22050,
+			"bpm": 60,
+			"meter": 4,
+			"bars": 16,
+			"volume_db": 0
+		}
+	},
+	"ambience": {
+		"kingdom": {
+			"file": "res://assets/audio/ambience/kingdom.wav",
+			"frames": 529200,
+			"rate": 22050,
+			"volume_db": 0
+		},
+		"forest": {
+			"file": "res://assets/audio/ambience/forest.wav",
+			"frames": 529200,
+			"rate": 22050,
+			"volume_db": 0
+		},
+		"wind": {
+			"file": "res://assets/audio/ambience/wind.wav",
+			"frames": 529200,
+			"rate": 22050,
+			"volume_db": 0
+		},
+		"rain": {
+			"file": "res://assets/audio/ambience/rain.wav",
+			"frames": 529200,
+			"rate": 22050,
+			"volume_db": 0
+		},
+		"battle": {
+			"file": "res://assets/audio/ambience/battle.wav",
+			"frames": 529200,
+			"rate": 22050,
+			"volume_db": 0
+		}
+	}
+}

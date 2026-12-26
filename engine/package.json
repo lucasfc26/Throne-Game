@@ -1,0 +1,10 @@
+{
+  "name": "@throne/engine",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": { "build": "tsc -p .", "test": "vitest run", "sim": "node dist/cli/sim.js" },
+  "dependencies": { "@throne/shared": "0.1.0" },
+  "devDependencies": { "typescript": "~5.9.0", "vitest": "^3.2.0", "@types/node": "^22.0.0" }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "throne",
+  "private": true,
+  "version": "0.1.0",
+  "description": "THRONE - estrategia medieval multiplayer em pixel art",
+  "workspaces": ["shared", "engine", "server"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "npm run build -w shared && npm run build -w engine && npm run build -w server",
+    "build:core": "npm run build -w shared && npm run build -w engine",
+    "test": "npm run test -w engine && npm run test -w server",
+    "test:engine": "npm run test -w engine",
+    "art": "node tools/art/build.mjs",
+    "audio": "node tools/audio/build.mjs",
+    "export:game": "node tools/export-game.mjs",
+    "host": "node tools/host.mjs",
+    "test:e2e": "node tools/e2e.mjs",
+    "export:catalog": "node tools/export-catalog.mjs",
+    "export:rules": "node tools/export-rules.mjs",
+    "export:fixtures": "node tools/export-fixtures.mjs"
+  }
+}

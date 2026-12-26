@@ -1,0 +1,408 @@
+{
+ "king": {
+  "file": "res://assets/sprites/characters/king.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "work": {
+    "row": 2,
+    "frames": 6,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "queen": {
+  "file": "res://assets/sprites/characters/queen.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "work": {
+    "row": 2,
+    "frames": 6,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "advisor_economy": {
+  "file": "res://assets/sprites/characters/advisor_economy.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "work": {
+    "row": 2,
+    "frames": 6,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "advisor_war": {
+  "file": "res://assets/sprites/characters/advisor_war.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "work": {
+    "row": 2,
+    "frames": 6,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "advisor_diplomacy": {
+  "file": "res://assets/sprites/characters/advisor_diplomacy.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "work": {
+    "row": 2,
+    "frames": 6,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "advisor_arcane": {
+  "file": "res://assets/sprites/characters/advisor_arcane.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "work": {
+    "row": 2,
+    "frames": 6,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "villager_m": {
+  "file": "res://assets/sprites/characters/villager_m.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "work": {
+    "row": 2,
+    "frames": 6,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "villager_f": {
+  "file": "res://assets/sprites/characters/villager_f.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "work": {
+    "row": 2,
+    "frames": 6,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "merchant": {
+  "file": "res://assets/sprites/characters/merchant.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "work": {
+    "row": 2,
+    "frames": 6,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "blacksmith": {
+  "file": "res://assets/sprites/characters/blacksmith.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "work": {
+    "row": 2,
+    "frames": 6,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "farmer": {
+  "file": "res://assets/sprites/characters/farmer.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "work": {
+    "row": 2,
+    "frames": 6,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "spy": {
+  "file": "res://assets/sprites/characters/spy.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "work": {
+    "row": 2,
+    "frames": 6,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "priest": {
+  "file": "res://assets/sprites/characters/priest.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "work": {
+    "row": 2,
+    "frames": 6,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "general": {
+  "file": "res://assets/sprites/characters/general.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "work": {
+    "row": 2,
+    "frames": 6,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ }
+}

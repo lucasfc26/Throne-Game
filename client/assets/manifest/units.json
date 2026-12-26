@@ -1,0 +1,1202 @@
+{
+ "militia": {
+  "file": "res://assets/sprites/units/militia.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 9,
+    "loop": true
+   },
+   "run": {
+    "row": 2,
+    "frames": 6,
+    "fps": 13,
+    "loop": true
+   },
+   "attack": {
+    "row": 3,
+    "frames": 6,
+    "fps": 11,
+    "loop": false,
+    "hit": 3
+   },
+   "defend": {
+    "row": 4,
+    "frames": 3,
+    "fps": 8,
+    "loop": false
+   },
+   "hit": {
+    "row": 5,
+    "frames": 2,
+    "fps": 9,
+    "loop": false
+   },
+   "death": {
+    "row": 6,
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "victory": {
+    "row": 7,
+    "frames": 4,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "infantry": {
+  "file": "res://assets/sprites/units/infantry.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 9,
+    "loop": true
+   },
+   "run": {
+    "row": 2,
+    "frames": 6,
+    "fps": 13,
+    "loop": true
+   },
+   "attack": {
+    "row": 3,
+    "frames": 6,
+    "fps": 11,
+    "loop": false,
+    "hit": 3
+   },
+   "defend": {
+    "row": 4,
+    "frames": 3,
+    "fps": 8,
+    "loop": false
+   },
+   "hit": {
+    "row": 5,
+    "frames": 2,
+    "fps": 9,
+    "loop": false
+   },
+   "death": {
+    "row": 6,
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "victory": {
+    "row": 7,
+    "frames": 4,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "spearman": {
+  "file": "res://assets/sprites/units/spearman.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 9,
+    "loop": true
+   },
+   "run": {
+    "row": 2,
+    "frames": 6,
+    "fps": 13,
+    "loop": true
+   },
+   "attack": {
+    "row": 3,
+    "frames": 6,
+    "fps": 11,
+    "loop": false,
+    "hit": 3
+   },
+   "defend": {
+    "row": 4,
+    "frames": 3,
+    "fps": 8,
+    "loop": false
+   },
+   "hit": {
+    "row": 5,
+    "frames": 2,
+    "fps": 9,
+    "loop": false
+   },
+   "death": {
+    "row": 6,
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "victory": {
+    "row": 7,
+    "frames": 4,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "archer": {
+  "file": "res://assets/sprites/units/archer.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 9,
+    "loop": true
+   },
+   "run": {
+    "row": 2,
+    "frames": 6,
+    "fps": 13,
+    "loop": true
+   },
+   "attack": {
+    "row": 3,
+    "frames": 6,
+    "fps": 11,
+    "loop": false,
+    "hit": 3
+   },
+   "defend": {
+    "row": 4,
+    "frames": 3,
+    "fps": 8,
+    "loop": false
+   },
+   "hit": {
+    "row": 5,
+    "frames": 2,
+    "fps": 9,
+    "loop": false
+   },
+   "death": {
+    "row": 6,
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "victory": {
+    "row": 7,
+    "frames": 4,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "crossbowman": {
+  "file": "res://assets/sprites/units/crossbowman.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 9,
+    "loop": true
+   },
+   "run": {
+    "row": 2,
+    "frames": 6,
+    "fps": 13,
+    "loop": true
+   },
+   "attack": {
+    "row": 3,
+    "frames": 6,
+    "fps": 11,
+    "loop": false,
+    "hit": 3
+   },
+   "defend": {
+    "row": 4,
+    "frames": 3,
+    "fps": 8,
+    "loop": false
+   },
+   "hit": {
+    "row": 5,
+    "frames": 2,
+    "fps": 9,
+    "loop": false
+   },
+   "death": {
+    "row": 6,
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "victory": {
+    "row": 7,
+    "frames": 4,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "light_cavalry": {
+  "file": "res://assets/sprites/units/light_cavalry.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   24,
+   45
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 9,
+    "loop": true
+   },
+   "run": {
+    "row": 2,
+    "frames": 6,
+    "fps": 13,
+    "loop": true
+   },
+   "attack": {
+    "row": 3,
+    "frames": 6,
+    "fps": 11,
+    "loop": false,
+    "hit": 3
+   },
+   "defend": {
+    "row": 4,
+    "frames": 3,
+    "fps": 8,
+    "loop": false
+   },
+   "hit": {
+    "row": 5,
+    "frames": 2,
+    "fps": 9,
+    "loop": false
+   },
+   "death": {
+    "row": 6,
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "victory": {
+    "row": 7,
+    "frames": 4,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "heavy_cavalry": {
+  "file": "res://assets/sprites/units/heavy_cavalry.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   24,
+   45
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 9,
+    "loop": true
+   },
+   "run": {
+    "row": 2,
+    "frames": 6,
+    "fps": 13,
+    "loop": true
+   },
+   "attack": {
+    "row": 3,
+    "frames": 6,
+    "fps": 11,
+    "loop": false,
+    "hit": 3
+   },
+   "defend": {
+    "row": 4,
+    "frames": 3,
+    "fps": 8,
+    "loop": false
+   },
+   "hit": {
+    "row": 5,
+    "frames": 2,
+    "fps": 9,
+    "loop": false
+   },
+   "death": {
+    "row": 6,
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "victory": {
+    "row": 7,
+    "frames": 4,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "knight": {
+  "file": "res://assets/sprites/units/knight.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   24,
+   45
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 9,
+    "loop": true
+   },
+   "run": {
+    "row": 2,
+    "frames": 6,
+    "fps": 13,
+    "loop": true
+   },
+   "attack": {
+    "row": 3,
+    "frames": 6,
+    "fps": 11,
+    "loop": false,
+    "hit": 3
+   },
+   "defend": {
+    "row": 4,
+    "frames": 3,
+    "fps": 8,
+    "loop": false
+   },
+   "hit": {
+    "row": 5,
+    "frames": 2,
+    "fps": 9,
+    "loop": false
+   },
+   "death": {
+    "row": 6,
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "victory": {
+    "row": 7,
+    "frames": 4,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "mercenary": {
+  "file": "res://assets/sprites/units/mercenary.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 9,
+    "loop": true
+   },
+   "run": {
+    "row": 2,
+    "frames": 6,
+    "fps": 13,
+    "loop": true
+   },
+   "attack": {
+    "row": 3,
+    "frames": 6,
+    "fps": 11,
+    "loop": false,
+    "hit": 3
+   },
+   "defend": {
+    "row": 4,
+    "frames": 3,
+    "fps": 8,
+    "loop": false
+   },
+   "hit": {
+    "row": 5,
+    "frames": 2,
+    "fps": 9,
+    "loop": false
+   },
+   "death": {
+    "row": 6,
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "victory": {
+    "row": 7,
+    "frames": 4,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "ram": {
+  "file": "res://assets/sprites/units/ram.png",
+  "w": 64,
+  "h": 64,
+  "foot": [
+   32,
+   59
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "frames": 6,
+    "fps": 9,
+    "loop": false,
+    "hit": 3
+   },
+   "hit": {
+    "row": 3,
+    "frames": 2,
+    "fps": 8,
+    "loop": false
+   },
+   "death": {
+    "row": 4,
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "run": {
+    "row": 1,
+    "frames": 6,
+    "fps": 11,
+    "loop": true
+   },
+   "defend": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "victory": {
+    "row": 0,
+    "frames": 4,
+    "fps": 6,
+    "loop": true
+   }
+  }
+ },
+ "catapult": {
+  "file": "res://assets/sprites/units/catapult.png",
+  "w": 64,
+  "h": 64,
+  "foot": [
+   32,
+   59
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "frames": 6,
+    "fps": 9,
+    "loop": false,
+    "hit": 3
+   },
+   "hit": {
+    "row": 3,
+    "frames": 2,
+    "fps": 8,
+    "loop": false
+   },
+   "death": {
+    "row": 4,
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "run": {
+    "row": 1,
+    "frames": 6,
+    "fps": 11,
+    "loop": true
+   },
+   "defend": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "victory": {
+    "row": 0,
+    "frames": 4,
+    "fps": 6,
+    "loop": true
+   }
+  }
+ },
+ "trebuchet": {
+  "file": "res://assets/sprites/units/trebuchet.png",
+  "w": 64,
+  "h": 64,
+  "foot": [
+   32,
+   59
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "frames": 6,
+    "fps": 9,
+    "loop": false,
+    "hit": 3
+   },
+   "hit": {
+    "row": 3,
+    "frames": 2,
+    "fps": 8,
+    "loop": false
+   },
+   "death": {
+    "row": 4,
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "run": {
+    "row": 1,
+    "frames": 6,
+    "fps": 11,
+    "loop": true
+   },
+   "defend": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "victory": {
+    "row": 0,
+    "frames": 4,
+    "fps": 6,
+    "loop": true
+   }
+  }
+ },
+ "siege_tower": {
+  "file": "res://assets/sprites/units/siege_tower.png",
+  "w": 64,
+  "h": 64,
+  "foot": [
+   32,
+   59
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true
+   },
+   "attack": {
+    "row": 2,
+    "frames": 6,
+    "fps": 9,
+    "loop": false,
+    "hit": 3
+   },
+   "hit": {
+    "row": 3,
+    "frames": 2,
+    "fps": 8,
+    "loop": false
+   },
+   "death": {
+    "row": 4,
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "run": {
+    "row": 1,
+    "frames": 6,
+    "fps": 11,
+    "loop": true
+   },
+   "defend": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true
+   },
+   "victory": {
+    "row": 0,
+    "frames": 4,
+    "fps": 6,
+    "loop": true
+   }
+  }
+ },
+ "adventurer": {
+  "file": "res://assets/sprites/units/adventurer.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 9,
+    "loop": true
+   },
+   "run": {
+    "row": 2,
+    "frames": 6,
+    "fps": 13,
+    "loop": true
+   },
+   "attack": {
+    "row": 3,
+    "frames": 6,
+    "fps": 11,
+    "loop": false,
+    "hit": 3
+   },
+   "defend": {
+    "row": 4,
+    "frames": 3,
+    "fps": 8,
+    "loop": false
+   },
+   "hit": {
+    "row": 5,
+    "frames": 2,
+    "fps": 9,
+    "loop": false
+   },
+   "death": {
+    "row": 6,
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "victory": {
+    "row": 7,
+    "frames": 4,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "bandit": {
+  "file": "res://assets/sprites/units/bandit.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 9,
+    "loop": true
+   },
+   "run": {
+    "row": 2,
+    "frames": 6,
+    "fps": 13,
+    "loop": true
+   },
+   "attack": {
+    "row": 3,
+    "frames": 6,
+    "fps": 11,
+    "loop": false,
+    "hit": 3
+   },
+   "defend": {
+    "row": 4,
+    "frames": 3,
+    "fps": 8,
+    "loop": false
+   },
+   "hit": {
+    "row": 5,
+    "frames": 2,
+    "fps": 9,
+    "loop": false
+   },
+   "death": {
+    "row": 6,
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "victory": {
+    "row": 7,
+    "frames": 4,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "goblin": {
+  "file": "res://assets/sprites/units/goblin.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 9,
+    "loop": true
+   },
+   "run": {
+    "row": 2,
+    "frames": 6,
+    "fps": 13,
+    "loop": true
+   },
+   "attack": {
+    "row": 3,
+    "frames": 6,
+    "fps": 11,
+    "loop": false,
+    "hit": 3
+   },
+   "defend": {
+    "row": 4,
+    "frames": 3,
+    "fps": 8,
+    "loop": false
+   },
+   "hit": {
+    "row": 5,
+    "frames": 2,
+    "fps": 9,
+    "loop": false
+   },
+   "death": {
+    "row": 6,
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "victory": {
+    "row": 7,
+    "frames": 4,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "skeleton": {
+  "file": "res://assets/sprites/units/skeleton.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 9,
+    "loop": true
+   },
+   "run": {
+    "row": 2,
+    "frames": 6,
+    "fps": 13,
+    "loop": true
+   },
+   "attack": {
+    "row": 3,
+    "frames": 6,
+    "fps": 11,
+    "loop": false,
+    "hit": 3
+   },
+   "defend": {
+    "row": 4,
+    "frames": 3,
+    "fps": 8,
+    "loop": false
+   },
+   "hit": {
+    "row": 5,
+    "frames": 2,
+    "fps": 9,
+    "loop": false
+   },
+   "death": {
+    "row": 6,
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "victory": {
+    "row": 7,
+    "frames": 4,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "orc": {
+  "file": "res://assets/sprites/units/orc.png",
+  "w": 32,
+  "h": 32,
+  "foot": [
+   16,
+   29
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 9,
+    "loop": true
+   },
+   "run": {
+    "row": 2,
+    "frames": 6,
+    "fps": 13,
+    "loop": true
+   },
+   "attack": {
+    "row": 3,
+    "frames": 6,
+    "fps": 11,
+    "loop": false,
+    "hit": 3
+   },
+   "defend": {
+    "row": 4,
+    "frames": 3,
+    "fps": 8,
+    "loop": false
+   },
+   "hit": {
+    "row": 5,
+    "frames": 2,
+    "fps": 9,
+    "loop": false
+   },
+   "death": {
+    "row": 6,
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "victory": {
+    "row": 7,
+    "frames": 4,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "troll": {
+  "file": "res://assets/sprites/units/troll.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   24,
+   45
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 9,
+    "loop": true
+   },
+   "run": {
+    "row": 2,
+    "frames": 6,
+    "fps": 13,
+    "loop": true
+   },
+   "attack": {
+    "row": 3,
+    "frames": 6,
+    "fps": 11,
+    "loop": false,
+    "hit": 3
+   },
+   "defend": {
+    "row": 4,
+    "frames": 3,
+    "fps": 8,
+    "loop": false
+   },
+   "hit": {
+    "row": 5,
+    "frames": 2,
+    "fps": 9,
+    "loop": false
+   },
+   "death": {
+    "row": 6,
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "victory": {
+    "row": 7,
+    "frames": 4,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ },
+ "dragon": {
+  "file": "res://assets/sprites/units/dragon.png",
+  "w": 96,
+  "h": 96,
+  "foot": [
+   47,
+   90
+  ],
+  "anims": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 5,
+    "loop": true
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 9,
+    "loop": true
+   },
+   "run": {
+    "row": 2,
+    "frames": 6,
+    "fps": 13,
+    "loop": true
+   },
+   "attack": {
+    "row": 3,
+    "frames": 6,
+    "fps": 11,
+    "loop": false,
+    "hit": 3
+   },
+   "defend": {
+    "row": 4,
+    "frames": 3,
+    "fps": 8,
+    "loop": false
+   },
+   "hit": {
+    "row": 5,
+    "frames": 2,
+    "fps": 9,
+    "loop": false
+   },
+   "death": {
+    "row": 6,
+    "frames": 6,
+    "fps": 9,
+    "loop": false
+   },
+   "victory": {
+    "row": 7,
+    "frames": 4,
+    "fps": 7,
+    "loop": true
+   }
+  }
+ }
+}

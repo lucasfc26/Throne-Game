@@ -1,0 +1,163 @@
+{
+ "wall": {
+  "file": "res://assets/sprites/fort/wall.png",
+  "x": 0,
+  "y": 0,
+  "w": 32,
+  "h": 48,
+  "cols": 4,
+  "rows": 3,
+  "col": "level",
+  "row": "damage",
+  "walk_y": [
+   27,
+   21,
+   16,
+   12
+  ],
+  "tile_x": true
+ },
+ "wall_front": {
+  "file": "res://assets/sprites/fort/wall_front.png",
+  "x": 0,
+  "y": 0,
+  "w": 32,
+  "h": 48,
+  "cols": 4,
+  "rows": 3,
+  "col": "level",
+  "row": "damage",
+  "tile_x": true
+ },
+ "tower": {
+  "file": "res://assets/sprites/fort/tower.png",
+  "x": 0,
+  "y": 0,
+  "w": 48,
+  "h": 96,
+  "cols": 3,
+  "rows": 3,
+  "col": "level",
+  "row": "damage",
+  "walk_y": [
+   31,
+   20,
+   14
+  ],
+  "foot": [
+   23,
+   95
+  ]
+ },
+ "gate": {
+  "file": "res://assets/sprites/fort/gate.png",
+  "x": 0,
+  "y": 0,
+  "w": 64,
+  "h": 64,
+  "cols": 3,
+  "rows": 3,
+  "col": "level",
+  "row": "damage",
+  "states": [
+   "closed",
+   "damaged",
+   "broken"
+  ],
+  "walk_y": [
+   12,
+   15,
+   15
+  ]
+ },
+ "moat": {
+  "file": "res://assets/sprites/fort/moat.png",
+  "x": 0,
+  "y": 0,
+  "w": 64,
+  "h": 24,
+  "cols": 4,
+  "rows": 1,
+  "frames": 4,
+  "fps": 5,
+  "tile_x": true
+ },
+ "stairs": {
+  "file": "res://assets/sprites/fort/stairs.png",
+  "x": 0,
+  "y": 0,
+  "w": 32,
+  "h": 48,
+  "cols": 1,
+  "rows": 1
+ },
+ "castle_battle": {
+  "file": "res://assets/sprites/fort/castle_battle.png",
+  "x": 0,
+  "y": 0,
+  "w": 160,
+  "h": 160,
+  "cols": 5,
+  "rows": 3,
+  "col": "level",
+  "row": "damage",
+  "foot": [
+   80,
+   159
+  ]
+ },
+ "town": {
+  "file": "res://assets/sprites/fort/town.png",
+  "x": 0,
+  "y": 0,
+  "w": 256,
+  "h": 72,
+  "cols": 1,
+  "rows": 1
+ },
+ "tree_line": {
+  "file": "res://assets/sprites/fort/tree_line.png",
+  "x": 0,
+  "y": 0,
+  "w": 256,
+  "h": 64,
+  "cols": 1,
+  "rows": 1,
+  "tile_x": true
+ },
+ "stakes": {
+  "file": "res://assets/sprites/fort/stakes.png",
+  "x": 0,
+  "y": 0,
+  "w": 32,
+  "h": 20
+ },
+ "barricade": {
+  "file": "res://assets/sprites/fort/barricade.png",
+  "x": 0,
+  "y": 0,
+  "w": 40,
+  "h": 24
+ },
+ "ladder": {
+  "file": "res://assets/sprites/fort/ladder.png",
+  "x": 0,
+  "y": 0,
+  "w": 14,
+  "h": 56
+ },
+ "brazier": {
+  "file": "res://assets/sprites/fort/brazier.png",
+  "x": 0,
+  "y": 0,
+  "w": 14,
+  "h": 24
+ },
+ "war_banner": {
+  "file": "res://assets/sprites/fort/war_banner.png",
+  "x": 0,
+  "y": 0,
+  "w": 18,
+  "h": 48
+ }
+}

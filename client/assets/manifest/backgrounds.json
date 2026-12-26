@@ -1,0 +1,252 @@
+{
+ "menu": [
+  {
+   "file": "res://assets/backgrounds/menu_sky.png",
+   "speed": 0,
+   "y": 0,
+   "w": 960,
+   "h": 540
+  },
+  {
+   "file": "res://assets/backgrounds/menu_clouds.png",
+   "speed": 0.03,
+   "y": 152,
+   "w": 960,
+   "h": 178,
+   "drift": 4
+  },
+  {
+   "file": "res://assets/backgrounds/menu_far.png",
+   "speed": 0.06,
+   "y": 236,
+   "w": 960,
+   "h": 304
+  },
+  {
+   "file": "res://assets/backgrounds/menu_mid.png",
+   "speed": 0.14,
+   "y": 98,
+   "w": 960,
+   "h": 442
+  },
+  {
+   "file": "res://assets/backgrounds/menu_lake.png",
+   "speed": 0.2,
+   "y": 449,
+   "w": 960,
+   "h": 91
+  },
+  {
+   "file": "res://assets/backgrounds/menu_near.png",
+   "speed": 0.4,
+   "y": 251,
+   "w": 960,
+   "h": 289
+  },
+  {
+   "file": "res://assets/backgrounds/menu_front.png",
+   "speed": 0.7,
+   "y": 435,
+   "w": 960,
+   "h": 105
+  }
+ ],
+ "battle_plains": [
+  {
+   "file": "res://assets/backgrounds/battle_plains_sky.png",
+   "speed": 0.02,
+   "y": 0,
+   "w": 960,
+   "h": 540
+  },
+  {
+   "file": "res://assets/backgrounds/battle_plains_far.png",
+   "speed": 0.12,
+   "y": 200,
+   "w": 960,
+   "h": 340
+  },
+  {
+   "file": "res://assets/backgrounds/battle_plains_mid.png",
+   "speed": 0.35,
+   "y": 318,
+   "w": 960,
+   "h": 222
+  }
+ ],
+ "battle_plains_ground": [
+  {
+   "file": "res://assets/backgrounds/battle_plains_ground.png",
+   "speed": 1,
+   "y": 420,
+   "w": 128,
+   "h": 128,
+   "tile": true
+  }
+ ],
+ "battle_forest": [
+  {
+   "file": "res://assets/backgrounds/battle_forest_sky.png",
+   "speed": 0.02,
+   "y": 0,
+   "w": 960,
+   "h": 540
+  },
+  {
+   "file": "res://assets/backgrounds/battle_forest_far.png",
+   "speed": 0.12,
+   "y": 226,
+   "w": 960,
+   "h": 314
+  },
+  {
+   "file": "res://assets/backgrounds/battle_forest_mid.png",
+   "speed": 0.35,
+   "y": 215,
+   "w": 960,
+   "h": 325
+  }
+ ],
+ "battle_forest_ground": [
+  {
+   "file": "res://assets/backgrounds/battle_forest_ground.png",
+   "speed": 1,
+   "y": 420,
+   "w": 128,
+   "h": 128,
+   "tile": true
+  }
+ ],
+ "battle_mountains": [
+  {
+   "file": "res://assets/backgrounds/battle_mountains_sky.png",
+   "speed": 0.02,
+   "y": 0,
+   "w": 960,
+   "h": 540
+  },
+  {
+   "file": "res://assets/backgrounds/battle_mountains_far.png",
+   "speed": 0.12,
+   "y": 108,
+   "w": 960,
+   "h": 432
+  },
+  {
+   "file": "res://assets/backgrounds/battle_mountains_mid.png",
+   "speed": 0.35,
+   "y": 270,
+   "w": 960,
+   "h": 270
+  }
+ ],
+ "battle_mountains_ground": [
+  {
+   "file": "res://assets/backgrounds/battle_mountains_ground.png",
+   "speed": 1,
+   "y": 420,
+   "w": 128,
+   "h": 128,
+   "tile": true
+  }
+ ],
+ "battle_swamp": [
+  {
+   "file": "res://assets/backgrounds/battle_swamp_sky.png",
+   "speed": 0.02,
+   "y": 0,
+   "w": 960,
+   "h": 540
+  },
+  {
+   "file": "res://assets/backgrounds/battle_swamp_far.png",
+   "speed": 0.12,
+   "y": 245,
+   "w": 960,
+   "h": 295
+  },
+  {
+   "file": "res://assets/backgrounds/battle_swamp_mid.png",
+   "speed": 0.35,
+   "y": 217,
+   "w": 960,
+   "h": 323
+  }
+ ],
+ "battle_swamp_ground": [
+  {
+   "file": "res://assets/backgrounds/battle_swamp_ground.png",
+   "speed": 1,
+   "y": 420,
+   "w": 128,
+   "h": 128,
+   "tile": true
+  }
+ ],
+ "battle_desert": [
+  {
+   "file": "res://assets/backgrounds/battle_desert_sky.png",
+   "speed": 0.02,
+   "y": 0,
+   "w": 960,
+   "h": 540
+  },
+  {
+   "file": "res://assets/backgrounds/battle_desert_far.png",
+   "speed": 0.12,
+   "y": 240,
+   "w": 960,
+   "h": 300
+  },
+  {
+   "file": "res://assets/backgrounds/battle_desert_mid.png",
+   "speed": 0.35,
+   "y": 311,
+   "w": 960,
+   "h": 229
+  }
+ ],
+ "battle_desert_ground": [
+  {
+   "file": "res://assets/backgrounds/battle_desert_ground.png",
+   "speed": 1,
+   "y": 420,
+   "w": 128,
+   "h": 128,
+   "tile": true
+  }
+ ],
+ "battle_snow": [
+  {
+   "file": "res://assets/backgrounds/battle_snow_sky.png",
+   "speed": 0.02,
+   "y": 0,
+   "w": 960,
+   "h": 540
+  },
+  {
+   "file": "res://assets/backgrounds/battle_snow_far.png",
+   "speed": 0.12,
+   "y": 159,
+   "w": 960,
+   "h": 381
+  },
+  {
+   "file": "res://assets/backgrounds/battle_snow_mid.png",
+   "speed": 0.35,
+   "y": 292,
+   "w": 960,
+   "h": 248
+  }
+ ],
+ "battle_snow_ground": [
+  {
+   "file": "res://assets/backgrounds/battle_snow_ground.png",
+   "speed": 1,
+   "y": 420,
+   "w": 128,
+   "h": 128,
+   "tile": true
+  }
+ ]
+}

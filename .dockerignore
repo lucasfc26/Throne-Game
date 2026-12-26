@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/*.log
+.git
+.tools
+.env
+backups
+client
+tools
+documentation

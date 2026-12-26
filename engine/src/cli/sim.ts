@@ -1,0 +1,11 @@
+/** Simula partidas so com IA para medir equilibrio e procurar falhas. Uso: node dist/cli/sim.js [partidas] [reinos] [preset] [seed] */
+import { PRESETS } from '@throne/shared';
+import { createGame, planBot, resolveRound, respondBotDiplomacy } from '../index';
+import { KINGDOM_COLORS, EMBLEMS } from '@throne/shared';
+const [games = '4', players = '4', preset = 'quick', seed0 = '1'] = process.argv.slice(2), verbose = games === '1';
+for (let g = 0; g < Number(games); g++) {
+  const seed = Number(seed0) + g * 97, config = { ...PRESETS[preset as 'quick'].config, maxPlayers: Number(players) }, t0 = Date.now();
+  const s = createGame(config, Array.from({ length: Number(players) }, (_, i) => ({ id: `k${i}`, name: `Rei ${i}`, kingdomName: `Reino ${i}`, color: KINGDOM_COLORS[i], emblem: EMBLEMS[i], isBot: true, difficulty: (['normal', 'hard', 'easy'] as const)[i % 3] })), seed);
+  let battles = 0, sieges = 0; while (s.phase !== 'finished' && s.round < 80) { respondBotDiplomacy(s); for (const k of s.kingdoms) planBot(s, k.id); const r = resolveRound(s); battles += r.battles.length; sieges += r.battles.filter((b) => b.fort).length; if (verbose) { console.log(`\n== Rodada ${r.report.round} (${r.report.weather})`); for (const k of s.kingdoms) { const h = k.history[k.history.length - 1]; if (k.alive && h) console.log(`  ${k.name}: ouro ${h.gold} mad ${Math.round(k.resources.wood)} ped ${Math.round(k.resources.stone)} fer ${Math.round(k.resources.iron)} com ${Math.round(k.resources.food)} arc ${Math.round(k.resources.arcane)} inf ${Math.round(k.resources.influence)} | pop ${h.population} moral ${h.morale} tropas ${h.army} terras ${h.territories} prest ${h.prestige} rep ${Math.round(k.reputation)}`); } for (const b of r.battles) console.log(`   [${b.kind}] ${b.territoryName}: ${b.sides.a.kingdoms[0].name} x ${b.sides.d.kingdoms[0].name} -> ${b.result.reason} (${b.frames.length}q)`); for (const i of r.report.items.filter((x) => ['war', 'bad'].includes(x.tone) && x.phase !== 'economy').slice(0, 9)) console.log(`   - ${i.text}`); } }
+  console.log(`jogo ${g} seed ${seed}: ${s.winner?.type ?? 'sem fim'} na rodada ${s.round}: ${s.winner?.text ?? ''} | batalhas ${battles} (cercos ${sieges}) | vivos ${s.kingdoms.filter((k) => k.alive).length} vassalos ${s.kingdoms.filter((k) => k.overlordId).length} | ${Date.now() - t0} ms`);
+}

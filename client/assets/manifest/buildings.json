@@ -1,0 +1,770 @@
+{
+ "castle": {
+  "file": "res://assets/sprites/buildings/castle.png",
+  "w": 96,
+  "h": 96,
+  "foot": [
+   47,
+   86
+  ],
+  "levels": 5,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "town_hall": {
+  "file": "res://assets/sprites/buildings/town_hall.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "market": {
+  "file": "res://assets/sprites/buildings/market.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "warehouse": {
+  "file": "res://assets/sprites/buildings/warehouse.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "council_house": {
+  "file": "res://assets/sprites/buildings/council_house.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "farm": {
+  "file": "res://assets/sprites/buildings/farm.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 4,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "mill": {
+  "file": "res://assets/sprites/buildings/mill.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "sawmill": {
+  "file": "res://assets/sprites/buildings/sawmill.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 4,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "quarry": {
+  "file": "res://assets/sprites/buildings/quarry.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 4,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "mine": {
+  "file": "res://assets/sprites/buildings/mine.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 4,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "smithy": {
+  "file": "res://assets/sprites/buildings/smithy.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "workshop": {
+  "file": "res://assets/sprites/buildings/workshop.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "port": {
+  "file": "res://assets/sprites/buildings/port.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "barracks": {
+  "file": "res://assets/sprites/buildings/barracks.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "archery_range": {
+  "file": "res://assets/sprites/buildings/archery_range.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "stable": {
+  "file": "res://assets/sprites/buildings/stable.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "military_academy": {
+  "file": "res://assets/sprites/buildings/military_academy.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "arsenal": {
+  "file": "res://assets/sprites/buildings/arsenal.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "training_ground": {
+  "file": "res://assets/sprites/buildings/training_ground.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "watchtower": {
+  "file": "res://assets/sprites/buildings/watchtower.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "headquarters": {
+  "file": "res://assets/sprites/buildings/headquarters.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "walls": {
+  "file": "res://assets/sprites/buildings/walls.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 4,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "archer_tower": {
+  "file": "res://assets/sprites/buildings/archer_tower.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "gatehouse": {
+  "file": "res://assets/sprites/buildings/gatehouse.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "moat": {
+  "file": "res://assets/sprites/buildings/moat.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 2,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "traps": {
+  "file": "res://assets/sprites/buildings/traps.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "bastion": {
+  "file": "res://assets/sprites/buildings/bastion.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "tavern": {
+  "file": "res://assets/sprites/buildings/tavern.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "church": {
+  "file": "res://assets/sprites/buildings/church.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "hospital": {
+  "file": "res://assets/sprites/buildings/hospital.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "plaza": {
+  "file": "res://assets/sprites/buildings/plaza.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "housing": {
+  "file": "res://assets/sprites/buildings/housing.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 4,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "library": {
+  "file": "res://assets/sprites/buildings/library.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "arcane_tower": {
+  "file": "res://assets/sprites/buildings/arcane_tower.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "magic_academy": {
+  "file": "res://assets/sprites/buildings/magic_academy.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "ancient_temple": {
+  "file": "res://assets/sprites/buildings/ancient_temple.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "royal_monument": {
+  "file": "res://assets/sprites/buildings/royal_monument.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 3,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "wonder": {
+  "file": "res://assets/sprites/buildings/wonder.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "levels": 1,
+  "rows": [
+   "idle0",
+   "idle1",
+   "idle2",
+   "idle3",
+   "damaged",
+   "destroyed"
+  ],
+  "fps": 6
+ },
+ "construction": {
+  "file": "res://assets/sprites/buildings/construction.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "cols": 4,
+  "stages": 4
+ },
+ "village": {
+  "file": "res://assets/sprites/buildings/village.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "cols": 4,
+  "stages": 4
+ },
+ "camp": {
+  "file": "res://assets/sprites/buildings/camp.png",
+  "w": 48,
+  "h": 48,
+  "foot": [
+   22,
+   42
+  ],
+  "cols": 4,
+  "frames": 4,
+  "fps": 6
+ },
+ "tent": {
+  "file": "res://assets/sprites/buildings/tent.png",
+  "w": 24,
+  "h": 24,
+  "foot": [
+   10,
+   20
+  ],
+  "cols": 4,
+  "frames": 4,
+  "fps": 6
+ }
+}
