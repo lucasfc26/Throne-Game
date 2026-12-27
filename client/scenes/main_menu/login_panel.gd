@@ -1,5 +1,5 @@
 extends VBoxContainer
-## Identificacao: convidado, conta existente ou conta nova, com endereco e teste do servidor.
+## Identificacao no servidor de desenvolvimento: convidado, conta existente ou conta nova. No jogo distribuido, quem identifica e a loja.
 signal done
 
 const Session := preload("res://scripts/ui/session.gd")
@@ -15,7 +15,6 @@ var _hint: Label
 var _name: LineEdit
 var _password: LineEdit
 var _repeat: LineEdit
-var _server: LineEdit
 var _message: Label
 var _submit: Button
 
@@ -35,12 +34,6 @@ func _ready() -> void:
 	add_child(_password)
 	_repeat = W.field("Repita a senha", "", 72, true)
 	add_child(_repeat)
-	add_child(W.section("Servidor"))
-	var server_row := UI.hbox(5)
-	_server = W.field("http://127.0.0.1:8787", str(Settings.get_value("server_url")), 200)
-	server_row.add_child(_server)
-	server_row.add_child(UI.button("Testar", _test))
-	add_child(server_row)
 	_message = UI.paragraph("")
 	_message.custom_minimum_size.y = 28
 	add_child(_message)
@@ -48,7 +41,7 @@ func _ready() -> void:
 	_submit.custom_minimum_size = Vector2(150, 28)
 	_submit.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	add_child(_submit)
-	for f: LineEdit in [_name, _password, _repeat, _server]:
+	for f: LineEdit in [_name, _password, _repeat]:
 		f.text_submitted.connect(func(_t: String) -> void: _send())
 	_set_mode(_mode)
 	_name.grab_focus.call_deferred()
@@ -65,17 +58,6 @@ func _say(text: String, tone := "MissingLabel") -> void:
 	_message.text = text
 	_message.theme_type_variation = tone
 
-func _save_server() -> void:
-	Settings.set_value("server_url", _server.text.strip_edges())
-
-func _test() -> void:
-	_say("Procurando o servidor...", "MutedLabel")
-	var res: Dictionary = await Session.health(_server.text)
-	if is_inside_tree():
-		_say(res.message, "BonusLabel" if res.ok else "MissingLabel")
-		if res.ok:
-			_save_server()
-
 func _send() -> void:
 	if _submit.disabled:
 		return
@@ -89,7 +71,6 @@ func _send() -> void:
 	if _mode == "register" and _password.text != _repeat.text:
 		_say("As senhas não são iguais.")
 		return
-	_save_server()
 	_submit.disabled = true
 	_say("Abrindo os portões...", "MutedLabel")
 	var res: Dictionary = await Session.enter(_mode, n, _password.text)

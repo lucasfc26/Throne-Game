@@ -1,6 +1,6 @@
 import { randomInt, randomUUID } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
-import type { ClientMessageType, ClientPayload, GameConfig, GamePhase } from '@throne/shared';
+import type { ClientMessageType, ClientPayload, GameConfig, GamePhase, LobbyListItem } from '@throne/shared';
 import { ENGINE, type EnginePort, type PlayerSetup } from '../core/engine';
 import { AppError } from '../core/errors';
 import { Logger } from '../core/logger';
@@ -46,6 +46,13 @@ export class GameService {
   }
 
   currentGameId(userId: string) { return this.store.currentId(userId); }
+  /** Partidas com alguem jogando agora, para a lista de salas. So o que qualquer pessoa pode saber. */
+  running(userId: string): LobbyListItem[] {
+    return this.store.all().filter((s) => !s.finished && this.notifier.audience(s).length > 0).map((s) => ({
+      id: s.id, code: '', name: s.name, hasPassword: false, players: s.players.length, maxPlayers: s.state.config.maxPlayers, preset: s.state.config.preset,
+      hostName: s.players[0].name, status: 'in_game', round: s.state.round, mine: s.players.some((p) => p.userId === userId && !p.abandoned),
+    }));
+  }
 
   // ---- ciclo de vida ----
   /** `saved` roda com a partida ja gravada e antes do aviso aos jogadores. */

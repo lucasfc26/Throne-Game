@@ -4,10 +4,15 @@ signal push(type: String, data: Dictionary)
 signal connected
 signal disconnected
 signal reconnecting(attempt: int)
-signal session_lost(reason: String)
+signal session_lost(reason: String, code: String)
 
 const REQUEST_TIMEOUT := 12.0
 const CLOSE_REPLACED := 4001
+## Igual a PROTOCOL_VERSION em shared/src/protocol.ts.
+const PROTOCOL := 2
+const UNREACHABLE := "Não foi possível alcançar o servidor. Verifique sua internet e tente de novo."
+const DOWN := "O servidor do THRONE está fora do ar. Tente de novo em alguns minutos."
+var protocol := PROTOCOL
 var user := {}
 var is_ready := false
 var latency_ms := 0
@@ -32,11 +37,13 @@ func http_auth(action: String, body: Dictionary) -> Dictionary:
 	var err := req.request(base_url() + "/auth/" + action, ["Content-Type: application/json"], HTTPClient.METHOD_POST, JSON.stringify(body))
 	if err != OK:
 		req.queue_free()
-		return fail("OFFLINE", "Endereço de servidor inválido.")
+		return fail("OFFLINE", UNREACHABLE)
 	var res: Array = await req.request_completed
 	req.queue_free()
 	if res[0] != HTTPRequest.RESULT_SUCCESS:
-		return fail("OFFLINE", "Não foi possível alcançar o servidor.")
+		return fail("OFFLINE", UNREACHABLE)
+	if res[1] in [502, 503, 504]: # o site responde, mas o servidor do jogo está parado
+		return fail("OFFLINE", DOWN)
 	var data: Variant = JSON.parse_string((res[3] as PackedByteArray).get_string_from_utf8())
 	if not data is Dictionary:
 		return fail("INTERNAL", "Resposta inválida do servidor.")
@@ -45,8 +52,7 @@ func http_auth(action: String, body: Dictionary) -> Dictionary:
 	return {"ok": true, "data": data, "code": "", "message": ""}
 
 func base_url() -> String:
-	var url := str(Settings.get_value("server_url")).strip_edges().trim_suffix("/")
-	return url if url.begins_with("http") else "http://" + url
+	return Settings.server_url()
 
 ## Abre o WebSocket e autentica. Aguarde: retorna o resultado do 'auth' (catalogo incluso).
 func open(token: String) -> Dictionary:
@@ -67,26 +73,28 @@ func _connect_socket() -> Dictionary:
 	_ws.inbound_buffer_size = 8 * 1024 * 1024
 	_ws.max_queued_packets = 4096
 	_seq = 0
-	var err := _ws.connect_to_url(base_url().replace("http", "ws") + "/ws")
+	var err := _ws.connect_to_url("ws" + base_url().trim_prefix("http") + "/ws")
 	if err != OK:
-		return fail("OFFLINE", "Não foi possível abrir a conexão.")
+		return fail("OFFLINE", UNREACHABLE)
 	var started := Time.get_ticks_msec()
 	while _ws.get_ready_state() == WebSocketPeer.STATE_CONNECTING:
 		if Time.get_ticks_msec() - started > REQUEST_TIMEOUT * 1000.0:
-			return fail("OFFLINE", "Tempo de conexão esgotado.")
+			return fail("OFFLINE", UNREACHABLE)
 		await get_tree().process_frame
 	if _ws.get_ready_state() != WebSocketPeer.STATE_OPEN:
-		return fail("OFFLINE", "Servidor indisponível.")
-	var res := await request("auth", {"token": _token})
+		return fail("OFFLINE", DOWN)
+	var res := await request("auth", {"token": _token, "protocol": protocol})
+	if res.code == "BAD_MESSAGE": # servidor anterior ao controle de versão
+		res = fail("VERSION", "O servidor ainda está sendo atualizado para esta versão do jogo. Tente de novo em alguns minutos.")
 	if res.ok:
 		user = res.data.get("user", {})
 		is_ready = true
 		_attempt = 0
 		Game.on_auth(res.data)
 		connected.emit()
-	elif res.code == "UNAUTHENTICATED":
+	elif res.code in ["UNAUTHENTICATED", "VERSION"]: # insistir não resolve
 		_want = false
-		session_lost.emit(res.message)
+		session_lost.emit(res.message, res.code)
 	elif _want and _ws:
 		_ws.close() # falha transitoria: _on_closed agenda outra tentativa
 	return res
@@ -152,7 +160,7 @@ func _receive(text: String) -> void:
 func _replaced() -> void:
 	if _want:
 		_want = false
-		session_lost.emit("Sua conta conectou em outro lugar.")
+		session_lost.emit("Sua conta conectou em outro lugar.", "REPLACED")
 
 func _finish(id: String, res: Dictionary) -> void:
 	if _pending.has(id):

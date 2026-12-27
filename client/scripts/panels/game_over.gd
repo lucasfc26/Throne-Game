@@ -1,5 +1,5 @@
 extends Control
-## Fim da partida: desfecho, placar animado e volta ao menu.
+## Fim da partida: desfecho, placar animado e volta as salas.
 const Kit := preload("res://scripts/panels/kit.gd")
 const COLUMNS := [["territories", "Territórios"], ["prestige", "Prestígio"], ["wealth", "Riqueza"], ["military", "Militar"], ["diplomacy", "Diplomacia"]]
 var screen: Node
@@ -78,7 +78,7 @@ func show_outcome(owner_screen: Node, outcome: Dictionary) -> void:
 	var row: HBoxContainer = UI.hbox(10)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_child(Kit.button("Contemplar o mapa", queue_free, "map"))
-	row.add_child(Kit.button("Voltar ao menu", func() -> void: screen.leave(), "door", "primary"))
+	row.add_child(Kit.button("Voltar às salas", func() -> void: screen.leave(), "door", "primary"))
 	v.add_child(row)
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.5)

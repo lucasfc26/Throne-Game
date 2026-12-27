@@ -49,7 +49,7 @@ class Driver extends Node:
 		if Settings.arg("resume") == "":
 			Settings.set_value("session_token", "")
 			Settings.set_value("guide_done", false)
-			check("entra no servidor", (await Session.enter("guest", "Lucas" if role == "host" else "Marina")).ok)
+			check("entra com a conta da loja", (await Session.enter_masel()).ok and Net.user.name == ("Lucas" if role == "host" else "Marina"))
 			if role == "host":
 				await host_room()
 			else:
@@ -72,7 +72,7 @@ class Driver extends Node:
 		config.preset = "custom"
 		for k in ["territorial", "prestige", "wonder"]:
 			config.victory[k] = false
-		check("sala criada", (await Session.create_room("Partida de teste", "", config)).ok)
+		check("sala criada", (await Session.create_room("Partida de teste", "muralha", config)).ok)
 		UI.go("res://scenes/lobby/lobby_room.tscn")
 		await in_scene("lobby_room")
 		check("segundo jogador pronto", await until(func() -> bool: return Game.lobby.members.size() == 2 and not scene()._start.disabled, 60.0))
@@ -80,17 +80,14 @@ class Driver extends Node:
 		press("Começar a partida", scene())
 
 	func guest_room() -> void:
-		var code := [""]
-		var t := Time.get_ticks_msec()
-		while code[0] == "" and Time.get_ticks_msec() - t < 40000:
-			var res := await Net.request("lobby.list")
-			for l: Dictionary in res.data.get("lobbies", []):
-				if l.name == "Partida de teste":
-					code[0] = str(l.code)
-			await wait(0.4)
-		check("sala encontrada", code[0] != "" and (await Session.join_room(code[0])).ok)
-		UI.go("res://scenes/lobby/lobby_room.tscn")
-		await in_scene("lobby_room")
+		UI.go(Session.BROWSER)
+		await in_scene("lobby_browser")
+		check("sala aparece na lista", await until(func() -> bool: return scene()._items.any(func(it: Dictionary) -> bool: return it.name == "Partida de teste" and it.hasPassword), 40.0))
+		check("botao de entrar", press("Entrar", scene()))
+		await wait(0.4)
+		(UI.find_children("*", "LineEdit", true, false)[0] as LineEdit).text = "muralha"
+		check("senha da sala", press("Entrar", UI))
+		check("entrou na sala pela lista", await in_scene("lobby_room"))
 		await wait(0.5)
 		check("botao de pronto", press("Estou pronto", scene()))
 

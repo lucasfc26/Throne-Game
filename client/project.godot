@@ -5,7 +5,7 @@ config_version=5
 
 config/name="THRONE"
 config/description="Estratégia medieval multiplayer em pixel art"
-config/version="0.1.0"
+config/version="0.2.0"
 run/main_scene="res://scenes/main_menu/main_menu.tscn"
 run/main_scene.e2e="res://tests/e2e_match.tscn"
 config/icon="res://icon.png"

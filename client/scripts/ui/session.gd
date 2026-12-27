@@ -7,6 +7,11 @@ const ROOM := "res://scenes/lobby/lobby_room.tscn"
 const WORLD := "res://scenes/world_map/world_map.tscn"
 ## Falso depois de "conectou em outro lugar", para dois clientes nao se derrubarem em ciclo.
 static var auto_resume := true
+## O token da loja vale por poucos minutos: depois da primeira entrada, o jogo segue com a sessão do servidor.
+static var _store_entered := false
+
+static func from_store() -> bool:
+	return OS.get_environment("MASEL_LAUNCH_TOKEN").strip_edges() != ""
 
 ## action: guest | login | register
 static func enter(action: String, name: String, password := "") -> Dictionary:
@@ -21,12 +26,17 @@ static func enter(action: String, name: String, password := "") -> Dictionary:
 	return await resume()
 
 static func enter_masel() -> Dictionary:
+	if _store_entered and str(Settings.get_value("session_token")) != "":
+		return await resume()
 	var launch := OS.get_environment("MASEL_LAUNCH_TOKEN").strip_edges()
 	if launch == "":
 		return Net.fail("UNAUTHENTICATED", "Abra o jogo pela MaselCorp Games.")
 	var res: Dictionary = await Net.http_auth("masel", {"token": launch})
 	if not res.ok:
+		if res.code == "UNAUTHENTICATED":
+			res.message = "O acesso pela loja expirou. Feche o jogo e abra de novo pela MaselCorp Games."
 		return res
+	_store_entered = true
 	var user: Variant = res.data.get("user", {})
 	if user is Dictionary:
 		Settings.set_value("player_name", str(user.get("name", "")))
@@ -53,25 +63,6 @@ static func logout() -> void:
 	Game.lobby = {}
 	Game.reset_match()
 
-static func health(url: String) -> Dictionary:
-	var address := url.strip_edges().trim_suffix("/")
-	if address == "":
-		return {"ok": false, "message": "Informe o endereço do servidor."}
-	if not address.begins_with("http"):
-		address = "http://" + address
-	var req := HTTPRequest.new()
-	req.timeout = 5.0
-	Net.add_child(req)
-	if req.request(address + "/health") != OK:
-		req.queue_free()
-		return {"ok": false, "message": "Endereço inválido."}
-	var res: Array = await req.request_completed
-	req.queue_free()
-	var data: Variant = JSON.parse_string((res[3] as PackedByteArray).get_string_from_utf8()) if res[0] == HTTPRequest.RESULT_SUCCESS else null
-	if res[1] != 200 or not data is Dictionary:
-		return {"ok": false, "message": "Nenhum servidor THRONE respondeu neste endereço."}
-	return {"ok": true, "message": "Servidor no ar (versão %s)." % str(data.get("version", "?"))}
-
 static func in_room() -> bool:
 	return not Game.lobby.is_empty() and str(Game.lobby.get("status", "open")) != "in_game"
 
@@ -91,6 +82,14 @@ static func create_room(name: String, password: String, config: Dictionary) -> D
 static func join_room(code: String, password := "") -> Dictionary:
 	await leave_room()
 	var res: Dictionary = await Net.request("lobby.join", {"code": code.strip_edges().to_upper(), "password": password})
+	if res.ok and res.data.get("lobby") is Dictionary:
+		Game.lobby = res.data.lobby
+	return res
+
+## Entra na sala aberta mais cheia, ou abre uma se não houver.
+static func quick_join() -> Dictionary:
+	await leave_room()
+	var res: Dictionary = await Net.request("lobby.quick")
 	if res.ok and res.data.get("lobby") is Dictionary:
 		Game.lobby = res.data.lobby
 	return res

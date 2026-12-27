@@ -24,8 +24,8 @@ func build() -> void:
 		screen.close_drawer()
 		screen.start_guide(), "book"))
 	body.add_child(Kit.button("Configurações", func() -> void: screen.open_settings(), "settings"))
-	body.add_child(Kit.button("Sair para o menu", func() -> void:
-		UI.confirm("Sair da partida", "Seu reino continua no servidor e você pode voltar pela tela inicial. Sair agora?", screen.leave), "door"))
+	body.add_child(Kit.button("Sair para as salas", func() -> void:
+		UI.confirm("Sair da partida", "Seu reino continua no servidor e você pode voltar pela lista de salas ou pela tela inicial. Sair agora?", screen.leave), "door"))
 	body.add_child(Kit.button("Abandonar o reino", func() -> void:
 		UI.confirm("Abandonar o reino", "Abandonar entrega seu trono: a partida segue sem você. Não há como desfazer. Continuar?", screen.abandon, true), "flag", "danger"))
 	body.add_child(HSeparator.new())

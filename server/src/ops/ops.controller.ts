@@ -1,4 +1,5 @@
 import { Controller, Get, Header, Inject } from '@nestjs/common';
+import { PROTOCOL_VERSION } from '@throne/shared';
 import { KV, type KvStore } from '../kv/kv';
 import { DB, type PersistenceService } from '../storage/persistence';
 import { Metrics } from './metrics';
@@ -13,7 +14,7 @@ export class OpsController {
   @Get('health')
   async health() {
     const [db, redis] = await Promise.all([this.db.health(), this.kv.health()]);
-    return { status: db === 'down' ? 'error' : redis === 'down' ? 'degraded' : 'ok', version, storage: this.db.kind, db, redis, uptime: Math.round(process.uptime()) };
+    return { status: db === 'down' ? 'error' : redis === 'down' ? 'degraded' : 'ok', version, protocol: PROTOCOL_VERSION, storage: this.db.kind, db, redis, uptime: Math.round(process.uptime()) };
   }
   @Get('metrics')
   @Header('Content-Type', 'text/plain; version=0.0.4; charset=utf-8')

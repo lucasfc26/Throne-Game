@@ -4,27 +4,14 @@ Estratégia medieval multiplayer em pixel art, para 2 a 8 jogadores. Todos plane
 
 ## Jogar
 
-**1. Servidor**, em um computador da rede. Precisa de [Node.js 22+](https://nodejs.org) e, para salvar as partidas, do Docker Desktop aberto.
+Todos jogam no servidor oficial, `https://games.maselcorp.com.br/throne`. Ninguém hospeda partida no próprio computador, e o jogo não tem campo de endereço.
 
-Dê dois cliques em `iniciar-servidor.bat`, ou:
+1. Abra o THRONE pela MaselCorp Games. A conta da loja entra sozinha.
+2. **Jogar** mostra as salas do servidor: nome, anfitrião, regras, vagas, cadeado e se já estão em partida. A lista se atualiza sozinha.
+3. Entre em uma sala da lista ou por código, use a **Entrada rápida** ou **Criar sala**, com ou sem senha. O anfitrião pode preencher vagas com a máquina.
+4. **Treinar contra a máquina** abre no servidor uma sala com três reinos da IA, sem relógio. Na primeira partida, o conselho ensina os comandos; depois ele fica em Menu, Lições do conselho.
 
-```powershell
-npm run host
-```
-
-A janela mostra o endereço para os outros jogadores. Sem Docker o jogo funciona, mas as partidas somem ao fechar.
-
-**2. Jogo**, em cada computador: abra `build/THRONE.exe`. O arquivo é único e pode ser copiado para outro PC sem instalar nada.
-
-**3. Conectar.** No PC do servidor nada precisa mudar. Nos demais, abra Configurações e informe o endereço mostrado, por exemplo `http://192.168.0.10:8787`. Se não conectar, libere o Node.js no Firewall do Windows para redes privadas.
-
-**4. Criar partida**, escolher uma predefinição e passar o código da sala aos amigos. Vagas podem ser preenchidas por IA. O botão **Jogar** abre uma partida rápida contra três IAs, sem relógio. Na primeira partida, o conselho ensina os comandos; depois ele fica em Menu, Lições do conselho.
-
-Para dois clientes no mesmo PC, use perfis separados:
-
-```powershell
-.\build\THRONE.exe -- --profile=segundo
-```
+Quem sai no meio volta pelo botão **Voltar** da lista ou por **Continuar**, no menu.
 
 ## Desenvolver
 
@@ -32,22 +19,28 @@ Para dois clientes no mesmo PC, use perfis separados:
 npm install
 ```
 ```powershell
-docker compose -f docker-compose.dev.yml up -d --wait
+npm run dev:server
 ```
+
+O servidor de desenvolvimento atende só neste computador, em `http://127.0.0.1:8787`. Com o Docker aberto ele guarda as partidas; sem Docker, funciona em memória. Abra a pasta `client/` no Godot 4.8 e rode o jogo: pelo editor ele conecta nesse servidor e pede um nome em vez da conta da loja.
+
+Para um segundo jogador, ou outro endereço (só vale pelo editor e no executável de teste):
+
 ```powershell
-npm run build
+.\.tools\godot\Godot_v4.8-stable_win64_console.exe --path client -- --profile=segundo --server=http://127.0.0.1:8787
 ```
 
 | Comando | O que faz |
 |---|---|
-| `npm run host` | servidor completo com banco |
+| `npm run dev:server` | compila e sobe o servidor de desenvolvimento |
 | `npm test` | testes do motor e do servidor |
-| `npm run test:e2e` | partida inteira com dois clientes Godot |
+| `npm run test:e2e` | partida inteira com dois clientes Godot, como em produção |
+| `npm run test:screens` | telas de salas e avisos de erro, com seis clientes |
 | `npm run export:game` | gera `build/THRONE.exe` |
 | `npm run art`, `npm run audio` | redesenham sprites e sons |
 | `npm run export:catalog`, `npm run export:rules` | atualizam o catálogo do cliente e as regras |
 
-O cliente abre no Godot 4.8 pela pasta `client/`. Neste computador o editor está em `.tools/godot/`, fora do controle de versão.
+Neste computador o editor do Godot está em `.tools/godot/`, fora do controle de versão.
 
 ## Documentação
 
@@ -56,5 +49,5 @@ O cliente abre no Godot 4.8 pela pasta `client/`. Neste computador o editor est�
 - [COMBAT_SYSTEM.md](documentation/COMBAT_SYSTEM.md): motor de batalha
 - [ARCHITECTURE.md](documentation/ARCHITECTURE.md): arquitetura e decisões
 - [API.md](documentation/API.md): protocolo do servidor
-- [DEPLOY.md](documentation/DEPLOY.md): implantação em VPS
+- [DEPLOY.md](documentation/DEPLOY.md): implantação e atualização do servidor
 - [CHECKLIST.md](documentation/CHECKLIST.md): o que está pronto, testado e pendente

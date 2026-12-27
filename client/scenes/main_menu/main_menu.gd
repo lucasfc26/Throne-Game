@@ -26,10 +26,8 @@ func _ready() -> void:
 	add_child(_column)
 	_continue = _entry("Continuar", _on_continue, "crown", "primary")
 	_continue.visible = false
-	_entry("Jogar", _on_play, "war", "primary", "Partida rápida contra a máquina.")
-	_entry("Multiplayer", _on_browser, "flag", "normal", "Veja as salas abertas.")
-	_entry("Criar partida", _on_create, "kingdom", "normal", "Escolha as regras e convide amigos.")
-	_entry("Entrar em partida", _on_join, "door", "normal", "Use o código do convite.")
+	_entry("Jogar", _on_play, "war", "primary", "Veja as salas abertas, entre em uma ou crie a sua.")
+	_entry("Treinar contra a máquina", _on_training, "bot", "normal", "Uma sala só sua, com três reinos da máquina.")
 	var gap := Control.new()
 	gap.custom_minimum_size.y = 5
 	_column.add_child(gap)
@@ -56,9 +54,9 @@ func _ready() -> void:
 	_entrance()
 	if Net.is_ready:
 		_on_session()
-	elif OS.get_environment("MASEL_LAUNCH_TOKEN") != "":
+	elif Session.from_store() and Session.auto_resume:
 		_enter_masel()
-	elif Session.auto_resume and str(Settings.get_value("session_token")) != "":
+	elif not Session.from_store() and Session.auto_resume and str(Settings.get_value("session_token")) != "":
 		_resume()
 
 func _entry(text: String, action: Callable, icon_id := "", kind := "normal", hint := "") -> Button:
@@ -114,19 +112,24 @@ func _draw_profile(connecting := false) -> void:
 	elif Net.is_ready:
 		var who := UI.vbox(0)
 		who.add_child(W.bold(str(Net.user.get("name", ""))))
-		who.add_child(W.muted("Convidado" if Net.user.get("guest", false) else "Conta registrada"))
+		who.add_child(W.muted("Convidado" if Net.user.get("guest", false) else ("Conta de teste" if _own_accounts() else "Conta MaselCorp")))
 		row.add_child(who)
-		row.add_child(UI.button("Trocar", func() -> void:
-			UI.confirm("Sair desta conta?", "Convidados perdem o acesso às partidas ao sair." if Net.user.get("guest", false) else "Você poderá entrar de novo com seu nome e senha.", func() -> void:
-				Session.logout()
-				_continue.visible = false
-				_games.clear()
-				_draw_profile()
-				_login(Callable()), Net.user.get("guest", false)), "", "flat"))
+		if _own_accounts():
+			row.add_child(UI.button("Trocar", func() -> void:
+				UI.confirm("Sair desta conta?", "Convidados perdem o acesso às partidas ao sair." if Net.user.get("guest", false) else "Você poderá entrar de novo com seu nome e senha.", func() -> void:
+					Session.logout()
+					_continue.visible = false
+					_games.clear()
+					_draw_profile()
+					_login(Callable()), Net.user.get("guest", false)), "", "flat"))
 	else:
 		row.add_child(UI.label("Fora do reino"))
-		row.add_child(UI.button("Entrar", func() -> void: _login(Callable())))
+		row.add_child(UI.button("Entrar", func() -> void: _with_session(func() -> void: pass)))
 	_profile.reset_size()
+
+func _tell(res: Dictionary) -> void:
+	if res.code != "VERSION": # este já tem a janela de connection_overlay.gd
+		UI.toast(res.message, "bad")
 
 func _enter_masel() -> void:
 	_draw_profile(true)
@@ -135,7 +138,7 @@ func _enter_masel() -> void:
 		return
 	_draw_profile()
 	if not res.ok:
-		UI.toast(res.message, "bad")
+		_tell(res)
 
 func _resume() -> void:
 	_draw_profile(true)
@@ -144,7 +147,7 @@ func _resume() -> void:
 		return
 	_draw_profile()
 	if not res.ok:
-		UI.toast(res.message, "bad")
+		_tell(res)
 
 func _on_session() -> void:
 	_draw_profile()
@@ -157,7 +160,16 @@ func _on_session() -> void:
 	_continue.text = "Voltar à sala" if Session.in_room() else ("Continuar" if Game.game_id != "" or not active.is_empty() else "Partidas anteriores")
 	_continue.theme_type_variation = "PrimaryButton"
 
+## Só o desenvolvimento tem contas próprias; no jogo distribuído, quem identifica é a loja.
+func _own_accounts() -> bool:
+	return Settings.is_dev() and not Session.from_store()
+
 func _login(then: Callable) -> void:
+	if not _own_accounts():
+		var note := UI.paragraph("Abra o THRONE pela MaselCorp Games para entrar com a sua conta.")
+		note.custom_minimum_size.x = 290
+		UI.modal("Entre pela loja", note)
+		return
 	var p := LoginPanel.new()
 	p.done.connect(func() -> void:
 		UI.close_modal()
@@ -172,7 +184,7 @@ func _with_session(action: Callable) -> void:
 	if Net.is_ready:
 		action.call()
 		return
-	if OS.get_environment("MASEL_LAUNCH_TOKEN") != "":
+	if Session.from_store():
 		_busy = true
 		_draw_profile(true)
 		var platform: Dictionary = await Session.enter_masel()
@@ -183,7 +195,7 @@ func _with_session(action: Callable) -> void:
 		if platform.ok:
 			action.call()
 			return
-		UI.toast(platform.message, "bad")
+		_tell(platform)
 		return
 	if str(Settings.get_value("session_token")) != "":
 		_busy = true
@@ -197,20 +209,23 @@ func _with_session(action: Callable) -> void:
 			action.call()
 			return
 		if res.code != "UNAUTHENTICATED":
-			UI.toast(res.message, "bad")
+			_tell(res)
 	_login(action)
 
 # --- entradas do menu -----------------------------------------------------------------------------
 func _on_play() -> void:
-	_with_session(_quick_match)
+	_with_session(func() -> void: UI.go(Session.BROWSER))
 
-func _quick_match() -> void:
+func _on_training() -> void:
+	_with_session(_training_room)
+
+func _training_room() -> void:
 	if _busy:
 		return
 	_busy = true
 	var config := Form.preset_config("quick")
 	config.planningSeconds = 0 # so ha IA na mesa: a rodada anda quando voce confirmar
-	var res: Dictionary = await Session.create_room("Campanha de %s" % str(Net.user.get("name", "Avalon")), "", config)
+	var res: Dictionary = await Session.create_room("Treino de %s" % str(Net.user.get("name", "Avalon")), "", config)
 	if res.ok:
 		for difficulty in ["easy", "normal", "normal"]:
 			var added: Dictionary = await Net.request("lobby.addBot", {"difficulty": difficulty})
@@ -221,48 +236,6 @@ func _quick_match() -> void:
 	else:
 		UI.toast(res.message, "bad")
 	_busy = false
-
-func _on_browser() -> void:
-	_with_session(func() -> void: UI.go(Session.BROWSER))
-
-func _on_create() -> void:
-	_with_session(func() -> void: UI.go(Session.CREATE))
-
-func _on_join() -> void:
-	_with_session(_join_modal)
-
-func _join_modal() -> void:
-	var box := UI.vbox(9)
-	box.custom_minimum_size.x = 270
-	box.add_child(UI.paragraph("Peça ao anfitrião o código de seis letras da sala."))
-	var code := W.field("CÓDIGO", "", 12)
-	code.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	code.text_changed.connect(func(t: String) -> void:
-		var caret := code.caret_column
-		code.text = t.to_upper()
-		code.caret_column = caret)
-	box.add_child(code)
-	var password := W.field("Senha, se houver", "", 40, true)
-	box.add_child(password)
-	var join := UI.button("Entrar na sala", Callable(), "", "primary")
-	var go := func() -> void:
-		if code.text.strip_edges() == "":
-			UI.toast("Digite o código da sala.", "bad")
-			return
-		join.disabled = true
-		var res: Dictionary = await Session.join_room(code.text, password.text)
-		if res.ok:
-			UI.go(Session.ROOM)
-		else:
-			UI.toast(res.message, "bad")
-			if is_instance_valid(join):
-				join.disabled = false
-	join.pressed.connect(go)
-	code.text_submitted.connect(func(_t: String) -> void: go.call())
-	password.text_submitted.connect(func(_t: String) -> void: go.call())
-	box.add_child(join)
-	UI.modal("Entrar em partida", box)
-	code.grab_focus.call_deferred()
 
 func _on_continue() -> void:
 	if Session.in_room():

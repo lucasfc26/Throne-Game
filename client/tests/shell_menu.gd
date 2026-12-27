@@ -16,9 +16,6 @@ func _ready() -> void:
 	menu._on_credits()
 	await _shot("credits")
 	UI.close_modal()
-	menu._join_modal()
-	await _shot("join")
-	UI.close_modal()
 	Net.reconnecting.emit(3)
 	await _shot("reconnect")
 	Net.connected.emit()
@@ -32,7 +29,7 @@ func _ready() -> void:
 	var items := []
 	var names := ["Guerra dos Sete Vales", "Treino de domingo", "Só veteranos", "A última coroa do norte gelado", "Mesa da taverna", "Reinos de Lia", "Sangue e ouro", "Cerco sem fim", "Paz armada"]
 	for i in 9:
-		items.append({"id": str(i), "code": "ABCDE%d" % i, "name": names[i], "hasPassword": i % 3 == 2, "players": i % 4 + 1, "maxPlayers": 4, "preset": ["quick", "era", "conquest", "custom"][i % 4], "hostName": ["Lucas", "Marina", "Duque de Ferro"][i % 3]})
+		items.append({"id": str(i), "code": "ABCDE%d" % i, "name": names[i], "hasPassword": i % 3 == 2, "players": i % 4 + 1, "maxPlayers": 4, "preset": ["quick", "era", "conquest", "custom"][i % 4], "hostName": ["Lucas", "Marina", "Duque de Ferro"][i % 3], "status": "in_game" if i > 5 else "open", "round": i * 2 if i > 5 else null, "mine": i == 6})
 	get_child(0).show_items(items)
 	await _shot("browser", 0.8)
 	get_tree().quit()

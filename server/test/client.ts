@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import type { ClientMessageType, ClientMessages, ErrorCode, GameConfig, LobbyView, Order, ServerPush, ServerReply, UserInfo } from '@throne/shared';
-import { defaultConfig } from '@throne/shared';
+import { defaultConfig, PROTOCOL_VERSION } from '@throne/shared';
 import { WebSocket } from 'ws';
 import type { z } from 'zod';
 import { startApp } from '../src/app';
@@ -26,7 +26,7 @@ export class TestClient {
     return { status: res.status, body: (await res.json()) as { token: string; user: UserInfo; code: string; message: string } };
   }
   async guest(name: string) { const { body } = await this.http('/auth/guest', { name }); this.token = body.token; return this.connect(); }
-  async connect() { await this.open(); this.auth = await this.ok('auth', { token: this.token }); this.user = this.auth.user; return this; }
+  async connect() { await this.open(); this.auth = await this.ok('auth', { token: this.token, protocol: PROTOCOL_VERSION }); this.user = this.auth.user; return this; }
   auth!: ServerReply['auth'];
   open() {
     this.ws = new WebSocket(`${this.url.replace('http', 'ws')}/ws`);

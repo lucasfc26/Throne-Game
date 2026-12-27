@@ -13,7 +13,7 @@ func _ready() -> void:
 	_start.call_deferred()
 
 func _start() -> void:
-	# o teste sobrevive a troca de cena para poder conferir "Sair para o menu"
+	# o teste sobrevive a troca de cena para poder conferir "Sair para as salas"
 	var tree := get_tree()
 	tree.root.mouse_passthrough = true # o mouse fisico disputaria com os cliques simulados
 	reparent(tree.root)
@@ -310,7 +310,7 @@ func _test_leave() -> void:
 	await _frames(4)
 	sent.clear()
 	for b in _buttons(world._drawer):
-		if b.text == "Sair para o menu":
+		if b.text == "Sair para as salas":
 			b.pressed.emit()
 			break
 	await _frames(6)
@@ -323,4 +323,4 @@ func _test_leave() -> void:
 	await get_tree().create_timer(2.0).timeout
 	_check("sair avisa o servidor", sent.any(func(s: String) -> bool: return s.begins_with("game.leave")))
 	var scene := get_tree().current_scene
-	_check("sair volta ao menu", scene != null and scene.scene_file_path.ends_with("main_menu.tscn"))
+	_check("sair volta para as salas", scene != null and scene.scene_file_path.ends_with("lobby_browser.tscn"))

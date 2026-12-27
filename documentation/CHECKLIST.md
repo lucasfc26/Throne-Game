@@ -1,13 +1,13 @@
 # Checklist
 
-Situação em 23/12/2026, versão 0.1.0. ✔ pronto e testado, ◐ pronto com ressalva, ✘ não feito.
+Situação em 26/12/2026, versão 0.2.0. ✔ pronto e testado, ◐ pronto com ressalva, ✘ não feito.
 
 ## Fases
 
 | Fase | Situação | Evidência |
 |---|---|---|
 | 1. Fundação | ✔ | cliente Godot conectado ao NestJS com PostgreSQL, Prisma, Redis e Docker |
-| 2. Lobby | ✔ | salas, senha, convite, IA, regras, predefinições; 11 testes |
+| 2. Lobby | ✔ | lista com salas abertas e em partida, senha, código, entrada rápida, IA, regras, predefinições; 19 testes |
 | 3. Mundo | ✔ | seis biomas, rios, estradas, neblina de três estados; 2 a 8 reinos |
 | 4. Economia | ✔ | sete recursos, 38 construções, moral, população; 8 testes |
 | 5. Turnos | ✔ | ordens secretas, relógio do servidor, políticas para ausentes, reenvio automático de ordens e confirmação após queda |
@@ -30,10 +30,11 @@ Todos os itens abaixo são exercidos por `npm run test:e2e`, com servidor real e
 | Conjunto | Quantidade | Como rodar |
 |---|---|---|
 | Motor: economia, batalha, regras, sigilo, partidas de IA | 37 | `npm run test:engine` |
-| Servidor: lobby, turnos, partida, queda e volta com banco real | 32 | `npm run test -w server` |
+| Servidor: lobby, lista de salas, versão, produção simulada, turnos, partida, queda e volta com banco real | 40 | `npm run test -w server` |
 | Fidelidade da batalha: soldados na tela iguais aos do registro | 9 batalhas | cena `client/tests/battle_check.tscn` |
 | Botões reagem e lições do conselho avançam | 257 | cena `client/tests/map_hud_test.tscn` |
 | Partida completa, com queda de cliente e do servidor | 1 | `npm run test:e2e` |
+| Telas de salas e avisos: servidor fora, versão, senha, código, conta fora da loja | 6 clientes | `npm run test:screens` |
 
 ## Diferenças em relação ao pedido
 
@@ -50,4 +51,5 @@ Todos os itens abaixo são exercidos por `npm run test:e2e`, com servidor real e
 - Balancear com jogadores humanos. Os números atuais vêm de simulações.
 - Campanhas sem limite só com IA são longas: nas 6 simuladas por último, terminaram entre as rodadas 64 e 178.
 - Medir desempenho em placas de vídeo fracas. Medido só em uma RTX 5060.
-- Emitir certificado HTTPS e implantar em uma VPS.
+- Jogar a versão 0.2.0 pela loja, contra o servidor da VPS.
+- Em telas de 1366x768, o conselho cobre parte do painel de obras.

@@ -8,7 +8,7 @@ const CITY := "res://scenes/kingdom/city_view.tscn"
 const CHAT := "res://scenes/interface/chat_panel.tscn"
 const BATTLE := "res://scenes/battle/battle_viewer.tscn"
 const SETTINGS := "res://scenes/interface/settings_panel.tscn"
-const MENU := "res://scenes/main_menu/main_menu.tscn"
+const ROOMS := "res://scenes/lobby/lobby_browser.tscn"
 const LOCAL := "user://map.cfg"
 const PANELS := {
 	"kingdom": "kingdom_panel", "economy": "economy_panel", "buildings": "buildings_panel", "army": "army_panel", "diplomacy": "diplomacy_panel",
@@ -96,7 +96,7 @@ func _join() -> void:
 	if not res.ok and is_inside_tree():
 		UI.toast(res.message, "bad")
 		if Game.view.is_empty():
-			UI.go(MENU)
+			UI.go(ROOMS)
 
 func _build_overlays() -> void:
 	_ribbon = PanelContainer.new()
@@ -571,7 +571,7 @@ func open_settings() -> void:
 func leave() -> void:
 	await request("game.leave")
 	Game.reset_match()
-	UI.go(MENU)
+	UI.go(ROOMS)
 
 func abandon() -> void:
 	var res := await request("game.abandon")
@@ -579,7 +579,7 @@ func abandon() -> void:
 		UI.toast(res.message, "bad")
 		return
 	Game.reset_match()
-	UI.go(MENU)
+	UI.go(ROOMS)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _battle != null or not event is InputEventKey or not event.pressed or event.echo:

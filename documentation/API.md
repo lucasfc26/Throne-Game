@@ -9,10 +9,11 @@ Contrato em código: `shared/src/protocol.ts` (mensagens), `orders.ts` (ordens e
 | `POST /auth/register` | `{ name, password }` | `{ token, user }` |
 | `POST /auth/login` | `{ name, password }` | `{ token, user }` |
 | `POST /auth/guest` | `{ name }` | `{ token, user }` |
-| `GET /health` | | `{ status, version, storage, db, redis, uptime }` |
+| `POST /auth/masel` | `{ token }` de lançamento da loja | `{ token, user }` |
+| `GET /health` | | `{ status, version, protocol, storage, db, redis, uptime }` |
 | `GET /metrics` | | métricas Prometheus; o nginx bloqueia o acesso externo |
 
-Nome: 3 a 20 letras, números, espaço, ponto, hífen ou sublinhado. Senha: 6 a 72 caracteres. `status` é `ok`, `degraded` (sem Redis) ou `error` (sem banco).
+Nome: 3 a 20 letras, números, espaço, ponto, hífen ou sublinhado. Senha: 6 a 72 caracteres. Com `MASEL_CLIENT_ID` definido, só `/auth/masel` funciona; as outras respondem `FORBIDDEN`. O token da loja vale poucos minutos: o cliente o troca uma vez e segue com o `token` recebido. `status` é `ok`, `degraded` (sem Redis) ou `error` (sem banco).
 
 ## WebSocket `/ws`
 
@@ -28,11 +29,12 @@ Cada pedido recebe uma única resposta: `{ "t": "ok", "d": { }, "re": "7" }` ou 
 
 | Tipo | Dados | Observação |
 |---|---|---|
-| `auth` | `token` | devolve usuário, catálogo, partida e sala atuais |
+| `auth` | `token, protocol` | devolve usuário, catálogo, partida e sala atuais; `protocol` diferente do servidor é recusado com `VERSION` |
 | `ping` | | |
-| `lobby.list` | | salas abertas |
+| `lobby.list` | | salas abertas e partidas com alguém jogando: nome, anfitrião, vagas, cadeado, situação, rodada e se é sua |
 | `lobby.create` | `name, password, config` | |
 | `lobby.join` | `code, password` | código de convite |
+| `lobby.quick` | | entra na sala aberta mais cheia, sem senha; sem nenhuma, abre uma |
 | `lobby.leave` | | |
 | `lobby.config` | `config` | só o anfitrião |
 | `lobby.identity` | `kingdomName, color, emblem` | cor única na sala |
@@ -66,7 +68,7 @@ Cada pedido recebe uma única resposta: `{ "t": "ok", "d": { }, "re": "7" }` ou 
 
 ### Códigos de erro
 
-`BAD_MESSAGE`, `UNAUTHENTICATED`, `FORBIDDEN`, `NOT_FOUND`, `REPLAY`, `RATE_LIMIT`, `WRONG_PHASE`, `INVALID_ORDER`, `INSUFFICIENT_RESOURCES`, `LOBBY_FULL`, `WRONG_PASSWORD`, `NOT_READY`, `CONFLICT`, `INTERNAL`. O campo `message` traz o texto para o jogador.
+`BAD_MESSAGE`, `UNAUTHENTICATED`, `FORBIDDEN`, `NOT_FOUND`, `REPLAY`, `RATE_LIMIT`, `VERSION`, `WRONG_PHASE`, `INVALID_ORDER`, `INSUFFICIENT_RESOURCES`, `LOBBY_FULL`, `WRONG_PASSWORD`, `NOT_READY`, `CONFLICT`, `INTERNAL`. O campo `message` traz o texto para o jogador.
 
 ## Limites
 

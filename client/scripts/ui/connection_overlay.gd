@@ -71,11 +71,11 @@ func _on_connected() -> void:
 	_lost = false
 	visible = false
 
-func _on_lost(reason: String) -> void:
+func _on_lost(reason: String, code: String) -> void:
 	_lost = true
 	# conta aberta em outro lugar: o token continua valido, mas nao voltamos sozinhos
 	Session.auto_resume = false
-	_title.text = "Sessão encerrada"
+	_title.text = "Versão diferente" if code == "VERSION" else "Sessão encerrada"
 	_text.text = reason if reason != "" else "Entre novamente para continuar."
 	_button.text = "Voltar ao menu"
 	_wheel.visible = false

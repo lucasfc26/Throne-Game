@@ -14,17 +14,22 @@ import type { KingdomView, MapView, MarchPreview, RoundReport } from './view';
  * Envelope servidor -> cliente: { t, d, re? }
  * Toda requisicao recebe exatamente uma resposta: { t:'ok', d, re } ou { t:'error', d:{code,message}, re }.
  */
+/** Sobe quando cliente e servidor deixam de se entender. O cliente repete o numero em client/autoload/net.gd. */
+export const PROTOCOL_VERSION = 2;
 export const EnvelopeSchema = z.object({ id: z.string().min(1).max(64), seq: z.number().int().positive(), t: z.string().max(40), d: z.unknown().optional() }).strict();
 
 const id = z.string().min(1).max(64);
 const none = z.object({}).strict();
 export const ClientMessages = {
-  'auth': z.object({ token: z.string().max(2000) }).strict(),
+  /** protocol ausente = cliente anterior ao controle de versao */
+  'auth': z.object({ token: z.string().max(2000), protocol: z.number().int().positive().default(1) }).strict(),
   'ping': none,
   'lobby.list': none,
   'lobby.create': z.object({ name: z.string().trim().min(3).max(40), password: z.string().max(40).default(''), config: GameConfigSchema }).strict(),
   /** code: codigo de 6 letras para convidar amigos */
   'lobby.join': z.object({ code: z.string().min(1).max(40), password: z.string().max(40).default('') }).strict(),
+  /** entra na sala aberta mais cheia, sem senha; sem nenhuma, abre uma */
+  'lobby.quick': none,
   'lobby.leave': none,
   'lobby.config': z.object({ config: GameConfigSchema }).strict(),
   'lobby.identity': z.object({ kingdomName: z.string().trim().min(2).max(24), color: z.enum(KINGDOM_COLORS), emblem: z.enum(EMBLEMS) }).strict(),
@@ -61,7 +66,12 @@ export interface LobbyMember {
   kingdomName: string; color: KingdomColor; emblem: EmblemId;
 }
 export interface LobbyView { id: string; code: string; name: string; hasPassword: boolean; hostId: string; config: GameConfig; members: LobbyMember[]; status: 'open' | 'starting' | 'in_game' }
-export interface LobbyListItem { id: string; code: string; name: string; hasPassword: boolean; players: number; maxPlayers: number; preset: string; hostName: string }
+export interface LobbyListItem {
+  /** sala aberta: id da sala; em partida: id da partida */ id: string;
+  /** vazio em partida: ninguem mais entra */ code: string;
+  name: string; hasPassword: boolean; players: number; maxPlayers: number; preset: string; hostName: string;
+  status: 'open' | 'in_game'; /** rodada atual, so em partida */ round: number | null; /** quem pediu a lista ja faz parte */ mine: boolean;
+}
 export interface GameListItem { gameId: string; name: string; round: number; kingdomName: string; color: KingdomColor; status: 'active' | 'finished'; players: string[]; updatedAt: string }
 export interface ChatMessage { id: string; channel: 'lobby' | 'global' | 'private' | 'alliance' | 'system'; fromId: string | null; fromName: string; color: KingdomColor | null; toId?: string; text: string; at: number }
 export interface PhaseInfo { gameId: string; round: number; phase: GamePhase; /** ms restantes; null = sem limite */ remainingMs: number | null; /** ids de reinos que ja confirmaram */ confirmed: string[]; online: string[] }
@@ -85,7 +95,7 @@ export interface ServerReply {
   'auth': { user: UserInfo; catalog: Catalog; activeGameId: string | null; lobby: LobbyView | null };
   'ping': { now: number };
   'lobby.list': { lobbies: LobbyListItem[] };
-  'lobby.create': { lobby: LobbyView }; 'lobby.join': { lobby: LobbyView };
+  'lobby.create': { lobby: LobbyView }; 'lobby.join': { lobby: LobbyView }; 'lobby.quick': { lobby: LobbyView };
   'preset.list': { presets: { id: string; name: string; config: GameConfig }[] };
   'game.list': { games: GameListItem[] };
   'game.join': { gameId: string };
@@ -98,9 +108,9 @@ export interface ServerReply {
 }
 export type ErrorCode =
   | 'BAD_MESSAGE' | 'UNAUTHENTICATED' | 'FORBIDDEN' | 'NOT_FOUND' | 'REPLAY' | 'RATE_LIMIT' | 'WRONG_PHASE' | 'INVALID_ORDER'
-  | 'INSUFFICIENT_RESOURCES' | 'LOBBY_FULL' | 'WRONG_PASSWORD' | 'NOT_READY' | 'CONFLICT' | 'INTERNAL';
+  | 'VERSION' | 'INSUFFICIENT_RESOURCES' | 'LOBBY_FULL' | 'WRONG_PASSWORD' | 'NOT_READY' | 'CONFLICT' | 'INTERNAL';
 
-/** HTTP (mesma porta): POST /auth/register {name,password} | /auth/login {name,password} | /auth/guest {name} -> { token, user }. GET /health -> { status, version } */
+/** HTTP (mesma porta): POST /auth/register {name,password} | /auth/login {name,password} | /auth/guest {name} -> { token, user }. GET /health -> { status, version, protocol } */
 export const RegisterSchema = z.object({ name: z.string().trim().min(3).max(20).regex(/^[\p{L}\p{N} _.-]+$/u), password: z.string().min(6).max(72) }).strict();
 export const GuestSchema = z.object({ name: z.string().trim().min(3).max(20).regex(/^[\p{L}\p{N} _.-]+$/u) }).strict();
 export { COLOR_HEX };

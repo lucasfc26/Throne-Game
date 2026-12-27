@@ -1,7 +1,7 @@
 import { randomInt, randomUUID } from 'node:crypto';
 import { Inject, Injectable, type OnModuleDestroy } from '@nestjs/common';
 import {
-  EMBLEMS, KINGDOM_COLORS, type ChatMessage, type ClientPayload, type GameConfig, type LobbyListItem, type LobbyMember, type LobbyView, type UserInfo,
+  EMBLEMS, KINGDOM_COLORS, PRESETS, type ChatMessage, type ClientPayload, type GameConfig, type LobbyListItem, type LobbyMember, type LobbyView, type UserInfo,
 } from '@throne/shared';
 import { checkPassword, hashPassword } from '../auth/auth.service';
 import { chatMessage, ChatService } from '../chat/chat.service';
@@ -39,9 +39,10 @@ export class LobbyService implements OnModuleDestroy {
     @Inject(GameService) private readonly games: GameService, @Inject(ChatService) chat: ChatService, @Inject(AuditService) private readonly audit: AuditService,
     @Inject(Metrics) private readonly metrics: Metrics, @Inject(Logger) private readonly log: Logger,
   ) {
-    router.on('lobby.list', () => ({ lobbies: this.list() }));
+    router.on('lobby.list', ({ user }) => ({ lobbies: [...this.list(user.id), ...this.games.running(user.id)] }));
     router.on('lobby.create', ({ user }, d) => this.create(user, d));
     router.on('lobby.join', (ctx, d) => this.join(ctx, d));
+    router.on('lobby.quick', ({ user }) => this.quick(user));
     router.on('lobby.leave', ({ user }) => this.locked(() => this.remove(this.own(user.id), user.id)));
     router.on('lobby.config', ({ user }, d) => this.locked(() => {
       const lobby = this.hosted(user.id);
@@ -111,17 +112,32 @@ export class LobbyService implements OnModuleDestroy {
     await this.games.leave(user.id);
     return this.locked(() => {
       this.requireFree(user.id);
-      const lobby: Lobby = { id: randomUUID(), code: this.newCode(), name: d.name, passwordHash, hostId: user.id, config: d.config, status: 'open', members: [], banned: [], chat: [] };
-      this.lobbies.set(lobby.id, lobby);
-      this.metrics.lobbies.set(this.lobbies.size);
-      void this.kv.add(INDEX, lobby.id);
+      return { lobby: this.view(this.openLobby(user, d.name, passwordHash, d.config)) };
+    });
+  }
+  private openLobby(user: UserInfo, name: string, passwordHash: string | null, config: GameConfig): Lobby {
+    const lobby: Lobby = { id: randomUUID(), code: this.newCode(), name, passwordHash, hostId: user.id, config, status: 'open', members: [], banned: [], chat: [] };
+    this.lobbies.set(lobby.id, lobby);
+    this.metrics.lobbies.set(this.lobbies.size);
+    void this.kv.add(INDEX, lobby.id);
+    this.enter(lobby, user);
+    return lobby;
+  }
+  /** Escolher e entrar no mesmo passo da fila: dois jogadores ao mesmo tempo caem na mesma sala, nunca em duas vazias. */
+  private quick(user: UserInfo) {
+    return this.locked(async () => {
+      this.requireFree(user.id);
+      await this.games.leave(user.id);
+      const waiting = [...this.lobbies.values()].filter((l) => l.status === 'open' && !l.passwordHash && l.members.length < l.config.maxPlayers && !l.banned.includes(user.id) && this.hub.isOnline(l.hostId));
+      const lobby = waiting.sort((a, b) => b.members.length - a.members.length)[0];
+      if (!lobby) return { lobby: this.view(this.openLobby(user, `Sala de ${user.name}`, null, PRESETS.quick.config)) };
       this.enter(lobby, user);
       return { lobby: this.view(lobby) };
     });
   }
   private async join({ user, conn }: Context, d: ClientPayload<'lobby.join'>) {
     const code = d.code.trim().toUpperCase(), found = [...this.lobbies.values()].find((l) => l.code === code || l.id === d.code);
-    if (!found) throw new AppError('NOT_FOUND', 'Sala não encontrada. Confira o código.');
+    if (!found) throw new AppError('NOT_FOUND', 'Sala não encontrada. Confira o código: ela pode ter fechado ou já estar em partida.');
     if (found.members.some((m) => m.id === user.id)) return { lobby: this.view(found) };
     if (found.passwordHash) {
       const key = `lobbypw:${user.id}:${found.id}`;
@@ -163,7 +179,9 @@ export class LobbyService implements OnModuleDestroy {
       return l;
     });
     try {
-      await this.games.create(lobby.name, lobby.config, lobby.members.map((m) => ({
+      // o anfitriao abre a lista de jogadores: e assim que a lista de salas sabe de quem e a partida
+      const members = [...lobby.members].sort((a, b) => Number(b.id === lobby.hostId) - Number(a.id === lobby.hostId));
+      await this.games.create(lobby.name, lobby.config, members.map((m) => ({
         id: m.id, userId: m.userId, name: m.name, kingdomName: m.kingdomName, color: m.color, emblem: m.emblem, isBot: m.isBot, difficulty: m.difficulty,
       })), () => this.locked(() => this.drop(lobby)));
     } catch (err) {
@@ -216,10 +234,13 @@ export class LobbyService implements OnModuleDestroy {
   private newCode(): string {
     for (;;) { const code = Array.from({ length: 6 }, () => ALPHABET[randomInt(ALPHABET.length)]).join(''); if (![...this.lobbies.values()].some((l) => l.code === code)) return code; }
   }
-  private list(): LobbyListItem[] {
-    return [...this.lobbies.values()].filter((l) => l.status === 'open').map((l) => ({
+  /** As que ainda tem vaga primeiro, da mais cheia para a mais vazia. */
+  private list(userId: string): LobbyListItem[] {
+    const full = (l: LobbyListItem) => Number(l.players >= l.maxPlayers);
+    return [...this.lobbies.values()].filter((l) => l.status === 'open').map((l): LobbyListItem => ({
       id: l.id, code: l.code, name: l.name, hasPassword: l.passwordHash !== null, players: l.members.length, maxPlayers: l.config.maxPlayers, preset: l.config.preset, hostName: member(l, l.hostId).name,
-    }));
+      status: 'open', round: null, mine: l.members.some((m) => m.id === userId),
+    })).sort((a, b) => full(a) - full(b) || b.players - a.players);
   }
   /** Campos listados um a um: o resumo da senha nunca sai daqui. */
   private view(l: Lobby): LobbyView {

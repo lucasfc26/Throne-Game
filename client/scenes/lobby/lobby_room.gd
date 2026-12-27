@@ -46,7 +46,7 @@ func _ready() -> void:
 	Sfx.music("menu")
 	if Game.lobby.is_empty():
 		UI.toast("Esta sala não existe mais.", "bad")
-		UI.go.call_deferred(Session.MENU)
+		UI.go.call_deferred(Session.BROWSER)
 		return
 	_refresh()
 
@@ -138,7 +138,7 @@ func _refresh() -> void:
 		_leaving = true
 		Game.lobby = {}
 		UI.toast("Você não faz mais parte desta sala.", "bad")
-		UI.go(Session.MENU)
+		UI.go(Session.BROWSER)
 		return
 	var host: bool = Session.is_host()
 	_code.text = str(lobby.code)
@@ -366,14 +366,14 @@ func go_back() -> void:
 	UI.confirm("Sair da sala?", "A sala passará a outro anfitrião ou será desfeita." if Session.is_host() else "Você pode voltar com o mesmo código.", func() -> void:
 		_leaving = true
 		await Session.leave_room()
-		UI.go(Session.MENU))
+		UI.go(Session.BROWSER))
 
 func _on_closed(reason: String) -> void:
 	if _leaving:
 		return
 	_leaving = true
 	UI.toast(reason if reason != "" else "A sala foi desfeita.", "bad")
-	UI.go(Session.MENU)
+	UI.go(Session.BROWSER)
 
 func _on_started(game_id: String) -> void:
 	_leaving = true

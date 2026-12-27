@@ -1,5 +1,5 @@
 extends "res://scripts/ui/shell_screen.gd"
-## Salas abertas no servidor, com atualizacao automatica e entrada por codigo.
+## Todas as salas do servidor, abertas ou em partida, com atualizacao automatica, entrada rapida e entrada por codigo.
 const REFRESH := 4.0
 var _list: VBoxContainer
 var _status: Label
@@ -9,7 +9,7 @@ var _loaded := false
 var _joining := false
 
 func _ready() -> void:
-	build_frame("Salas abertas", Vector2(720, 440))
+	build_frame("Salas", Vector2(800, 450))
 	var refresh := UI.button("Atualizar", refresh_now)
 	refresh.custom_minimum_size.x = 96
 	refresh.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -22,7 +22,9 @@ func _ready() -> void:
 	inner.add_child(_columns())
 	_list = UI.vbox(3)
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	inner.add_child(UI.scroll(UI.margin(_list, 0, 0, 5, 0)))
+	var scroll := UI.scroll(UI.margin(_list, 0, 0, 5, 0))
+	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_RESERVE # as colunas ficam alinhadas com ou sem barra
+	inner.add_child(scroll)
 	_status = UI.label("Procurando salas...")
 	_status.theme_type_variation = "MutedLabel"
 	inner.add_child(_status)
@@ -37,7 +39,10 @@ func _ready() -> void:
 	var gap := UI.spacer()
 	gap.size_flags_vertical = Control.SIZE_FILL
 	foot.add_child(gap)
-	var create := UI.button("Criar partida", func() -> void: UI.go(Session.CREATE), "kingdom" if Art.has("icons", "kingdom") else "", "primary")
+	var quick := UI.button("Entrada rápida", _quick, "fast" if Art.has("icons", "fast") else "")
+	quick.tooltip_text = "Entra na sala aberta mais cheia. Se não houver nenhuma, abre uma."
+	foot.add_child(quick)
+	var create := UI.button("Criar sala", func() -> void: UI.go(Session.CREATE), "kingdom" if Art.has("icons", "kingdom") else "", "primary")
 	foot.add_child(create)
 	body.add_child(foot)
 	var timer := Timer.new()
@@ -45,12 +50,13 @@ func _ready() -> void:
 	timer.autostart = true
 	timer.timeout.connect(refresh_now)
 	add_child(timer)
+	Net.connected.connect(refresh_now)
 	refresh_now()
 
-const WIDTHS := [0, 120, 150, 60, 96]
+const WIDTHS := [0, 120, 134, 52, 116, 90]
 func _columns() -> Control:
 	var row := UI.hbox(8)
-	var names := ["Sala", "Anfitrião", "Regras", "Reinos", ""]
+	var names := ["Sala", "Anfitrião", "Regras", "Reinos", "Situação", ""]
 	for i in names.size():
 		var l := W.muted(names[i])
 		_size(l, i)
@@ -65,7 +71,7 @@ func _size(c: Control, column: int) -> void:
 
 func refresh_now() -> void:
 	if not Net.is_ready:
-		_status.text = "Sem conexão com o servidor."
+		_say("Sem conexão com o servidor. A lista volta assim que ele responder.", "MissingLabel")
 		return
 	var res: Dictionary = await Net.request("lobby.list")
 	if not is_inside_tree():
@@ -73,9 +79,15 @@ func refresh_now() -> void:
 	if res.ok:
 		show_items(res.data.get("lobbies", []))
 	else:
-		_status.text = res.message
+		_say(res.message, "MissingLabel")
+
+func _say(text: String, tone := "MutedLabel") -> void:
+	_status.text = text
+	_status.theme_type_variation = tone
 
 func show_items(items: Array) -> void:
+	var open := items.filter(func(it: Dictionary) -> bool: return it.status == "open").size()
+	_say("A lista se atualiza sozinha." if items.is_empty() else "%d %s, %d em partida. A lista se atualiza sozinha." % [open, "sala aberta" if open == 1 else "salas abertas", items.size() - open])
 	if _loaded and str(items) == str(_items):
 		return
 	_items = items
@@ -90,13 +102,13 @@ func show_items(items: Array) -> void:
 		var t := UI.label("Nenhum estandarte à vista", "title")
 		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		empty.add_child(t)
-		var p := UI.label("Crie uma partida e envie o código aos seus rivais.")
+		var p := UI.label("Crie uma sala e envie o código aos seus rivais.")
 		p.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		empty.add_child(p)
 		_list.add_child(empty)
-	_status.text = "%d %s, lista atualizada sozinha." % [items.size(), "sala aberta" if items.size() == 1 else "salas abertas"] if not items.is_empty() else "A lista se atualiza sozinha."
 
 func _row(it: Dictionary) -> Control:
+	var playing: bool = it.status == "in_game"
 	var full: bool = int(it.players) >= int(it.maxPlayers)
 	var p := PanelContainer.new()
 	var box := UI.flat(Color("#C9B07E50"), Color("#8A623880"), 1, 1)
@@ -116,20 +128,25 @@ func _row(it: Dictionary) -> Control:
 	n.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.add_child(n)
 	row.add_child(title)
-	for pair in [[1, str(it.hostName)], [2, T.preset_name(str(it.preset))], [3, "%d de %d" % [int(it.players), int(it.maxPlayers)]]]:
+	for pair in [[1, str(it.hostName)], [2, T.preset_name(str(it.preset))], [3, "%d de %d" % [int(it.players), int(it.maxPlayers)]], [4, "Em partida, rodada %d" % int(it.round) if playing else ("Completa" if full else "Aguardando")]]:
 		var l := UI.label(pair[1])
 		l.clip_text = true
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_size(l, pair[0])
 		row.add_child(l)
-	var b := UI.button("Lotada" if full else "Entrar", _join.bind(it), "", "primary")
-	b.disabled = full
-	_size(b, 4)
+	var b := UI.button("Voltar" if it.mine else ("Fechada" if playing else ("Lotada" if full else "Entrar")), _join.bind(it), "", "primary")
+	b.disabled = not it.mine and (playing or full)
+	_size(b, 5)
 	row.add_child(b)
 	return p
 
 func _join(it: Dictionary) -> void:
-	if it.hasPassword:
+	if it.mine:
+		if it.status == "in_game":
+			Session.open_game(str(it.id))
+		else:
+			UI.go(Session.ROOM)
+	elif it.hasPassword:
 		_ask_password(str(it.code), str(it.name))
 	else:
 		_enter(str(it.code), "")
@@ -140,8 +157,8 @@ func _join_code() -> void:
 		UI.toast("Digite o código da sala.", "bad")
 		return
 	for it in _items:
-		if str(it.code) == code and it.hasPassword:
-			_ask_password(code, str(it.name))
+		if str(it.code) == code:
+			_join(it)
 			return
 	_enter(code, "")
 
@@ -156,11 +173,17 @@ func _ask_password(code: String, title: String) -> void:
 	UI.modal("Senha da sala", box)
 	f.grab_focus.call_deferred()
 
+func _quick() -> void:
+	_go_in(Session.quick_join)
+
 func _enter(code: String, password: String) -> void:
+	_go_in(Session.join_room.bind(code, password), code, password)
+
+func _go_in(action: Callable, code := "", password := "") -> void:
 	if _joining:
 		return
 	_joining = true
-	var res: Dictionary = await Session.join_room(code, password)
+	var res: Dictionary = await action.call()
 	_joining = false
 	if res.ok:
 		UI.go(Session.ROOM)
@@ -168,3 +191,5 @@ func _enter(code: String, password: String) -> void:
 		_ask_password(code, code)
 	else:
 		UI.toast(res.message, "bad")
+		if is_inside_tree():
+			refresh_now()

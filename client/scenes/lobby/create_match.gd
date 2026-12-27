@@ -8,7 +8,7 @@ var _create: Button
 var _summary: Label
 
 func _ready() -> void:
-	build_frame("Criar partida", Vector2(800, 490))
+	build_frame("Criar sala", Vector2(800, 490), "Salas")
 	balance_header()
 	var top := UI.hbox(8)
 	top.add_child(UI.label("Nome da sala"))
@@ -38,7 +38,7 @@ func _ready() -> void:
 	_refresh()
 
 func go_back() -> void:
-	UI.go(Session.MENU)
+	UI.go(Session.BROWSER)
 
 func _refresh() -> void:
 	var c: Dictionary = form.config

@@ -1,3 +1,4 @@
+import { PROTOCOL_VERSION } from '@throne/shared';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { loadConfig } from '../src/core/config';
 import { MemoryPersistence } from '../src/storage/memory.persistence';
@@ -41,7 +42,7 @@ describe('protocolo', () => {
     const c = server.client();
     await c.open();
     expect(await c.code('lobby.list')).toBe('UNAUTHENTICATED');
-    expect(await c.code('auth', { token: 'falso' })).toBe('UNAUTHENTICATED');
+    expect(await c.code('auth', { token: 'falso', protocol: PROTOCOL_VERSION })).toBe('UNAUTHENTICATED');
     const p = await server.client().guest('Protocolo');
     expect(await p.code('ping', {}, 100)).toBe('ok');
     expect(await p.code('ping', {}, 100)).toBe('REPLAY');

@@ -40,6 +40,9 @@ O servidor envia quadros com contagens e ações. O cliente coreografa os soldad
 ### 8. Arte e áudio são gerados por código
 `tools/art` e `tools/audio` desenham e sintetizam tudo de forma determinística, sem imagens nem sons de terceiros. A paleta é única. A cor do reino é uma rampa magenta trocada por shader. Para substituir um sprite por arte feita à mão, basta manter o tamanho e o manifesto em `client/assets/manifest`.
 
+### 9. Só existe jogo pelo servidor
+O cliente não tem motor, não hospeda e não escolhe endereço: o jogo distribuído só conhece o servidor oficial. Até o treino contra a máquina é uma sala do servidor. `--server=` vale apenas pelo editor e no executável de teste. Cliente e servidor trocam `PROTOCOL_VERSION` ao conectar; suba o número em `shared/src/protocol.ts` e em `client/autoload/net.gd` quando deixarem de se entender.
+
 ## Uma rodada, de ponta a ponta
 
 1. O servidor abre o planejamento, grava o prazo e avisa os clientes.
@@ -53,6 +56,7 @@ Se a gravação falhar, a rodada não avança e é tentada outra vez. Se as orde
 
 ## Segurança
 
+- Em produção a identidade vem da loja: o servidor valida o token de lançamento e recusa outras formas de entrar.
 - Senhas com bcrypt; sessão por JWT. Em produção, um segredo ausente ou fraco impede a partida do servidor.
 - Toda mensagem é validada por zod em modo estrito e tem limite de tamanho e de frequência.
 - Cada mensagem traz número de sequência crescente; repetições são recusadas.

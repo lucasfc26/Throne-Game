@@ -3,7 +3,7 @@ import type { IncomingMessage, Server } from 'node:http';
 import type { Duplex } from 'node:stream';
 import { Inject, Injectable, type OnModuleDestroy } from '@nestjs/common';
 import { HttpAdapterHost } from '@nestjs/core';
-import { CATALOG, ClientMessages, EnvelopeSchema } from '@throne/shared';
+import { CATALOG, ClientMessages, EnvelopeSchema, PROTOCOL_VERSION, type ClientPayload } from '@throne/shared';
 import { WebSocketServer, type RawData, type WebSocket } from 'ws';
 import { AuthService } from '../auth/auth.service';
 import { CONFIG, type AppConfig } from '../core/config';
@@ -103,7 +103,7 @@ export class Gateway implements OnModuleDestroy {
     if (!conn.open) return;
     let result = 'ok';
     try {
-      if (type === 'auth') await this.authenticate(conn, id, parsePayload('auth', data).token);
+      if (type === 'auth') await this.authenticate(conn, id, parsePayload('auth', data));
       else if (!conn.user) throw new AppError('UNAUTHENTICATED', 'Entre na sua conta primeiro.');
       else if (type === 'ping') { parsePayload('ping', data); conn.ok(id, { now: Date.now() }); }
       else conn.ok(id, await this.router.dispatch({ conn, user: conn.user }, type, data));
@@ -117,8 +117,10 @@ export class Gateway implements OnModuleDestroy {
     this.metrics.messages.inc({ type: Object.hasOwn(ClientMessages, type) ? type : 'invalid', result });
   }
 
-  private async authenticate(conn: Connection, id: string, token: string) {
+  private async authenticate(conn: Connection, id: string, { token, protocol }: ClientPayload<'auth'>) {
     if (conn.user) throw new AppError('CONFLICT', 'Esta conexão já está autenticada.');
+    if (protocol < PROTOCOL_VERSION) throw new AppError('VERSION', 'Há uma versão nova do THRONE. Atualize o jogo pela MaselCorp Games.');
+    if (protocol > PROTOCOL_VERSION) throw new AppError('VERSION', 'O servidor ainda está sendo atualizado para esta versão do jogo. Tente de novo em alguns minutos.');
     const user = await this.auth.verify(token).catch((err: unknown) => {
       if (err instanceof AppError) this.audit.record('auth.token', false, { code: err.code, ip: conn.ip });
       throw err;

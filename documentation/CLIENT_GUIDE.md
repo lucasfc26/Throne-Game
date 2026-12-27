@@ -11,7 +11,7 @@ Binário: `.tools/godot/Godot_v4.8-stable_win64_console.exe`. Base 960x540 (2x e
 - Teclado: Esc fecha o painel superior. Alvos de clique >= 20 px na base 960x540.
 
 ## Autoloads
-`Settings` (preferências, `--server=`, `--profile=`), `Net` (`await Net.request(tipo, dados)` -> `{ok,data,code,message}`), `Game` (estado + sinais + `submit_order`, `diplomacy`), `Art` (sprites, ícones, retratos), `Sfx` (áudio), `UI` (componentes).
+`Settings` (preferências, `--profile=`, `server_url()`; `--server=` só pelo editor e no executável de teste), `Net` (`await Net.request(tipo, dados)` -> `{ok,data,code,message}`), `Game` (estado + sinais + `submit_order`, `diplomacy`), `Art` (sprites, ícones, retratos), `Sfx` (áudio), `UI` (componentes).
 
 ### `UI` (autoload/ui_kit.gd)
 ```gdscript
